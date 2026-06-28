@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 venv/
+*.log          
+*.sqlite3      
+.DS_Store      

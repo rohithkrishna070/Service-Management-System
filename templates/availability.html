@@ -1,46 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Worker Availability</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Availability – WeighCare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
-
 <div class="layout">
-
   <div class="sidebar">
-
-    <h2>WeighCare</h2>
-
-    <a href="/">Home</a>
-    <a href="/about">About Us</a>
-    <a href="/products">Products</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/availability">Availability</a>
-    <a href="/contact">Contact</a>
-    <a href="/login">Customer Login</a>
-    <a href="/login2">Admin Login</a>
-
-</div>
-
-    <div class="content">
-
-        <h1>Check Worker Availability</h1>
-
-        <input type="date"><br><br>
-
-        <button>Check Availability</button>
-
-        <h3>Available Workers</h3>
-
-        <ul>
-            <li>Worker A — Morning</li>
-            <li>Worker C — Evening</li>
-        </ul>
-
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+      <div><div class="brand-name">WeighCare</div><div class="brand-sub">Enterprise</div></div>
     </div>
-
+    <nav>
+      <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="/about"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="/products"><i class="fa-solid fa-box"></i> Products</a>
+      <a href="/pricing"><i class="fa-solid fa-tag"></i> Pricing</a>
+      <a href="/availability" class="active"><i class="fa-solid fa-calendar-check"></i> Availability</a>
+      <a href="/contact"><i class="fa-solid fa-phone"></i> Contact</a>
+      <a href="/login"><i class="fa-solid fa-user"></i> Customer Login</a>
+      <a href="/login2"><i class="fa-solid fa-lock"></i> Admin Login</a>
+    </nav>
+  </div>
+  <div class="content">
+    <h1 class="section-title">Check Availability</h1>
+    <div class="card" style="max-width:400px;">
+      <div class="card-body">
+        <div class="form-group">
+          <label>Select Date</label>
+          <input type="date" style="max-width:100%;">
+        </div>
+        <button class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Check</button>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px;">
+          Availability will be shown here. Connect this to your workers table for live data.
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-
-</body>
-</html>
+</body></html>

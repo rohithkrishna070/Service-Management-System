@@ -1,76 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>About Us</title>
-   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-   
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – WeighCare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
-
 <div class="layout">
-
   <div class="sidebar">
-
-    <h2>WeighCare</h2>
-
-    <a href="/">Home</a>
-    <a href="/about">About Us</a>
-    <a href="/products">Products</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/availability">Availability</a>
-    <a href="/contact">Contact</a>
-    <a href="/login">Customer Login</a>
-    <a href="/login2">Admin Login</a>
-
-</div>
-
-    <div class="content">
-
-        <h1>About WeighCare Enterprise</h1>
-
-        <p>
-            WeighCare Enterprise provides professional weighing machine
-            repair, maintenance, calibration, and sales services.
-        </p>
-
-        <h2>Office Information</h2>
-
-        <p><strong>Office Address:</strong><br>
-        WeighCare Enterprise,<br>
-        Your Area Name,<br>
-        Your City, Telangana</p>
-
-        <p><strong>Phone:</strong> 9876543210</p>
-
-        <p><strong>Email:</strong> weighcare@gmail.com</p>
-
-        <h2>Working Hours</h2>
-
-        <ul>
-            <li>Monday - Saturday : 9:00 AM to 7:00 PM</li>
-            <li>Sunday : Closed</li>
-        </ul>
-
-        <h2>Our Services</h2>
-
-        <ul>
-            <li>Weighing Machine Repair</li>
-            <li>Calibration Services</li>
-            <li>Load Cell Replacement</li>
-            <li>Weigh Bridge Installation</li>
-            <li>Annual Maintenance</li>
-        </ul>
-
-        <h2>Festival Wishes</h2>
-
-        <p>
-            🎉 Happy Diwali from WeighCare Enterprise!  
-            Thank you for trusting our services.
-        </p>
-
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+      <div><div class="brand-name">WeighCare</div><div class="brand-sub">Enterprise</div></div>
     </div>
-
+    <nav>
+      <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="/about" class="active"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="/products"><i class="fa-solid fa-box"></i> Products</a>
+      <a href="/pricing"><i class="fa-solid fa-tag"></i> Pricing</a>
+      <a href="/availability"><i class="fa-solid fa-calendar-check"></i> Availability</a>
+      <a href="/contact"><i class="fa-solid fa-phone"></i> Contact</a>
+      <a href="/login"><i class="fa-solid fa-user"></i> Customer Login</a>
+      <a href="/login2"><i class="fa-solid fa-lock"></i> Admin Login</a>
+    </nav>
+  </div>
+  <div class="content">
+    <h1 class="section-title">About WeighCare Enterprise</h1>
+    <p style="color:var(--text-muted);max-width:560px;margin-bottom:28px;">WeighCare Enterprise provides professional weighing machine repair, maintenance, calibration, and sales services.</p>
+    <div class="card" style="max-width:560px;margin-bottom:20px;">
+      <div class="card-header">Office Information</div>
+      <div class="card-body" style="font-size:14px;display:flex;flex-direction:column;gap:12px;">
+        <div><span style="color:var(--text-muted);">Address</span><br>WeighCare Enterprise, Your Area Name, Your City, Telangana</div>
+        <div><span style="color:var(--text-muted);">Phone</span><br>9876543210</div>
+        <div><span style="color:var(--text-muted);">Email</span><br>weighcare@gmail.com</div>
+        <div><span style="color:var(--text-muted);">Hours</span><br>Monday – Saturday: 9:00 AM to 7:00 PM &nbsp;|&nbsp; Sunday: Closed</div>
+      </div>
+    </div>
+    <div class="card" style="max-width:560px;">
+      <div class="card-header">Our Services</div>
+      <div class="card-body">
+        <ul style="color:var(--text-muted);font-size:14px;line-height:2.2;padding-left:18px;">
+          <li>Weighing Machine Repair</li>
+          <li>Calibration Services</li>
+          <li>Load Cell Replacement</li>
+          <li>Weigh Bridge Installation</li>
+          <li>Annual Maintenance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
-
-</body>
-</html>
+</body></html>

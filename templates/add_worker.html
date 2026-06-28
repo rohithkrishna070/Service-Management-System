@@ -1,37 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Add Worker</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
-
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Worker – WeighCare Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 </head>
 <body>
-
-<h1>Add Worker</h1>
-
-<form method="POST">
-
-    Name:
-    <input type="text" name="name" required>
-
-    <br><br>
-
-    Phone:
-    <input type="text" name="phone" required>
-
-    <br><br>
-
-    <button type="submit">
-        Add Worker
-    </button>
-
-</form>
-
-<br><br>
-
-<a href="/admin/workers">
-    Back
-</a>
-
-</body>
-</html>
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+      <div><div class="brand-name">WeighCare</div><div class="brand-sub">Admin Panel</div></div>
+    </div>
+    <nav>
+      <a href="/admin/dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+      <a href="/admin/requests"><i class="fa-solid fa-wrench"></i> Repair Requests</a>
+      <a href="/admin/workers" class="active"><i class="fa-solid fa-hard-hat"></i> Workers</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/logout" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </div>
+  <div class="admin-main">
+    <div class="topbar">
+      <div class="page-title">Add New Worker</div>
+    </div>
+    <div class="admin-content">
+      <div class="card" style="max-width:480px;">
+        <div class="card-header">Worker Details</div>
+        <div class="card-body">
+          <form method="POST">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" name="name" placeholder="Worker's full name" required style="max-width:100%;">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" name="phone" placeholder="e.g. 9876543210" required style="max-width:100%;">
+            </div>
+            <div style="display:flex;gap:12px;">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Worker</button>
+              <a href="/admin/workers" class="btn btn-outline">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
