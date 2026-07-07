@@ -1,0 +1,46 @@
+                        <doctype html>
+                            <html lang="en">
+                            <head>
+                                <meta charset="UTF-8">
+                                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                <title>Upload Document – WeighCare</title>
+                                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+                                <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+                            </head>
+                            <body>                       
+                                                
+                        <div class="card" style="max-width:500px;">
+                            <div class="card-header">
+                                Upload Repair Document
+                            </div>
+
+                            <div class="card-body">
+
+                                <form method="POST"
+                                    enctype="multipart/form-data">
+
+                                    <div class="form-group">
+                                        <label>Select File</label>
+
+                                        <input
+                                            type="file"
+                                            name="document"
+                                            required
+                                            style="max-width:100%;">
+                                    </div>
+
+                                  <button class="btn btn-primary">
+                                        Upload
+                                    </button>
+
+                                    <a href="/admin/requests"
+                                    class="btn btn-outline">
+                                    Cancel
+                                    </a>
+
+
+                                </form>
+
+                            </div>
+                        </div> 
+</body>

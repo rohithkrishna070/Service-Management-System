@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Repair Requests – WeighCare Admin</title>
+  <title>Repair Requests – Weights and Measures Admin</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
@@ -12,12 +12,13 @@
   <div class="admin-sidebar">
     <div class="brand">
       <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-      <div><div class="brand-name">WeighCare</div><div class="brand-sub">Admin Panel</div></div>
+      <div><div class="brand-name">Weights and Measures</div><div class="brand-sub">Admin Panel</div></div>
     </div>
     <nav>
       <a href="/admin/dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
       <a href="/admin/requests" class="active"><i class="fa-solid fa-wrench"></i> Repair Requests</a>
       <a href="/admin/workers"><i class="fa-solid fa-hard-hat"></i> Workers</a>
+    
     </nav>
     <div class="sidebar-footer">
       <a href="/logout" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">
@@ -51,8 +52,17 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>#</th><th>Customer</th><th>Phone</th><th>Machine</th><th>Problem</th><th>Status</th><th>Actions</th></tr>
-            </thead>
+            <tr>
+    <th>#</th>
+    <th>Customer</th>
+    <th>Phone</th>
+    <th>Machine</th>
+    <th>Problem</th>
+    <th>Status</th>
+    <th>Document</th>
+    <th>Actions</th>
+</tr>
+</thead>
             <tbody>
               {% for r in requests %}
               <tr>
@@ -70,6 +80,16 @@
                   {% endif %}
                 </td>
                 <td>
+    {% if r.file_name %}
+        <a href="/download_document/{{ r.id }}"
+           class="btn btn-outline btn-sm">
+           Download
+        </a>
+    {% else %}
+        No File
+    {% endif %}
+</td>
+                <td>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
                     <a href="/assign_worker/{{ r.id }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-user-plus"></i> Assign</a>
                     {% if r.status != 'Completed' %}
@@ -77,6 +97,30 @@
                     <a href="/update_status/{{ r.id }}/Completed" class="btn btn-sm" style="background:rgba(0,230,118,0.12);color:var(--accent-green);border:1px solid rgba(0,230,118,0.3);">
                       <i class="fa-solid fa-check"></i>
                     </a>
+                    {% if r.file_name %}
+
+    <!-- Replace document -->
+    <a href="/upload_document/{{ r.id }}"
+       class="btn btn-outline btn-sm">
+       Replace
+    </a>
+
+    <!-- Delete document -->
+    <a href="/delete_document/{{ r.id }}"
+       class="btn btn-outline btn-sm"
+       onclick="return confirm('Delete document?')">
+       Delete
+    </a>
+
+{% else %}
+
+    <!-- Upload document -->
+    <a href="/upload_document/{{ r.id }}"
+       class="btn btn-outline btn-sm">
+       Upload
+    </a>
+
+{% endif %}
                     {% endif %}
                   </div>
                 </td>

@@ -1,12 +1,44 @@
 from flask import Flask, render_template, request, redirect, session, flash
+from flask import send_from_directory
+from werkzeug.utils import secure_filename
+from werkzeug.security import generate_password_hash, check_password_hash
 import mysql.connector
-import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
 app = Flask(__name__)
+
+ALLOWED_EXTENSIONS = {
+    'pdf',
+    'doc',
+    'docx',
+    'jpg',
+    'jpeg',
+    'png'
+}
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+UPLOAD_FOLDER = os.path.join(
+    BASE_DIR,
+    'uploads',
+    'repair_reports'
+)
+
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
 app.secret_key = os.getenv("SECRET_KEY")
+
+@app.after_request
+def add_no_cache_headers(response):
+    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
 
 def get_db():
     return mysql.connector.connect(
@@ -14,6 +46,11 @@ def get_db():
         user=os.getenv("DB_USER"),
         passwd=os.getenv("DB_PASSWORD"),
         database=os.getenv("DB_NAME")
+    )
+def allowed_file(filename):
+    return (
+        '.' in filename and
+        filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
     )
 
 @app.route('/')
@@ -32,10 +69,6 @@ def products():
 def pricing():
     return render_template('pricing.html')
 
-@app.route('/availability')
-def availability():
-    return render_template('availability.html')
-
 @app.route('/contact')
 def contact():
     return render_template('contact.html')
@@ -50,14 +83,14 @@ def login():
         cursor = db.cursor()
 
         cursor.execute(
-            "SELECT role FROM users WHERE username=%s AND password=%s",
-            (username, password)
+            "SELECT password , role FROM users WHERE username=%s",
+            (username,)
         )
 
         user = cursor.fetchone()
         db.close()
 
-        if user and user[0] == 'customer':
+        if user and check_password_hash(user[0], password) and user[1] == 'customer':
             session['username'] = username
             session['role'] = 'customer'
             return redirect('/request')
@@ -76,13 +109,13 @@ def login2():
         cursor = db.cursor()
 
         cursor.execute(
-            "SELECT role FROM users WHERE username=%s AND password=%s",
-            (username, password)
+            "SELECT password , role FROM users WHERE username=%s",
+            (username,)
         )
 
         user = cursor.fetchone()
         db.close()
-        if user and user[0] == 'admin':
+        if user and check_password_hash(user[0], password) and user[1] == 'admin':
             session['username'] = username
             session['role'] = 'admin'
             return redirect('/admin/dashboard')
@@ -109,10 +142,10 @@ def register():
             db.close()
             flash('Username already taken. Please choose another.', 'error')
             return render_template('register.html')
-
+        hashed_password = generate_password_hash(password)
         cursor.execute(
             "INSERT INTO users (username, password, role) VALUES (%s, %s, %s)",
-            (username, password, 'customer')
+            (username, hashed_password, 'customer')
         )
 
         db.commit()
@@ -140,38 +173,50 @@ def request_page():
         preferred_date = request.form['preferred_date']
 
         db = get_db()
-        cursor = db.cursor()
+        cursor = db.cursor(buffered=True)
 
+        # Check if customer already exists
         cursor.execute(
-            """
-            INSERT INTO customers (name, phone, address, username)
-            VALUES (%s, %s, %s, %s)
-            """,
-            (name, phone, address, session['username'])
+            "SELECT id FROM customers WHERE username=%s LIMIT 1",
+            (session['username'],)
         )
-        db.commit()
 
-        customer_id = cursor.lastrowid
+        customer = cursor.fetchone()
 
-        cursor.execute(
-            """
+        if customer:
+            customer_id = customer[0]
+        else:
+            cursor.execute("""
+                INSERT INTO customers
+                (name, phone, address, username)
+                VALUES (%s,%s,%s,%s)
+            """,
+            (name, phone, address, session['username']))
+
+            db.commit()
+            customer_id = cursor.lastrowid
+
+        cursor.execute("""
             INSERT INTO repair_requests
             (customer_id, machine_type, problem, status, preferred_date)
-            VALUES (%s, %s, %s, %s, %s)
-            """,
-            (
-                customer_id,
-                machine_type,
-                problem,
-                'Pending',
-                preferred_date
-            )
-        )
+            VALUES (%s,%s,%s,%s,%s)
+        """,
+        (
+            customer_id,
+            machine_type,
+            problem,
+            'Pending',
+            preferred_date
+        ))
 
         db.commit()
         db.close()
 
-        flash('Your service request was submitted successfully!', 'success')
+        flash(
+            'Your service request was submitted successfully!',
+            'success'
+        )
+
         return redirect('/my_requests')
 
     return render_template('request.html')
@@ -200,7 +245,7 @@ def admin_dashboard():
             repair_requests.status
         FROM repair_requests
         JOIN customers
-            ON customers.id = repair_requests.customer_id
+        ON customers.id = repair_requests.customer_id
         ORDER BY
             CASE
                 WHEN repair_requests.status='Pending' THEN 1
@@ -249,26 +294,33 @@ def admin_requests():
     cursor = db.cursor(dictionary=True)
 
     cursor.execute("""
-        SELECT
-            repair_requests.id,
-            customers.name,
-            customers.phone,
-            repair_requests.machine_type,
-            repair_requests.problem,
-            repair_requests.status
-        FROM repair_requests
-        JOIN customers
-            ON customers.id = repair_requests.customer_id
-        WHERE customers.name LIKE %s
-        ORDER BY
-            CASE
-                WHEN repair_requests.status='Pending' THEN 1
-                WHEN repair_requests.status='Assigned' THEN 2
-                WHEN repair_requests.status='In Progress' THEN 3
-                WHEN repair_requests.status='Completed' THEN 4
-            END,
-            repair_requests.id DESC
-    """, ('%' + search + '%',))
+    SELECT
+        repair_requests.id,
+        customers.name,
+        customers.phone,
+        repair_requests.machine_type,
+        repair_requests.problem,
+        repair_requests.status,
+        repair_documents.file_name
+    FROM repair_requests
+
+    JOIN customers
+        ON customers.id = repair_requests.customer_id
+
+    LEFT JOIN repair_documents
+        ON repair_documents.repair_request_id = repair_requests.id
+
+    WHERE customers.name LIKE %s
+
+    ORDER BY
+        CASE
+            WHEN repair_requests.status='Pending' THEN 1
+            WHEN repair_requests.status='Assigned' THEN 2
+            WHEN repair_requests.status='In Progress' THEN 3
+            WHEN repair_requests.status='Completed' THEN 4
+        END,
+        repair_requests.id DESC
+""", ('%' + search + '%',))
 
     requests = cursor.fetchall()
     db.close()
@@ -405,7 +457,7 @@ def update_status(id, status):
 
 @app.route('/my_requests')
 def my_requests():
-    if 'role' not in session:
+    if 'role' not in session  or session ['role'] != 'customer':
         return redirect('/login')
 
     db = get_db()
@@ -417,9 +469,12 @@ def my_requests():
                rr.machine_type,
                rr.problem,
                rr.status,
-               rr.preferred_date
+               rr.preferred_date,
+               rd.file_name
         FROM repair_requests rr
         JOIN customers c ON rr.customer_id = c.id
+        LEFT JOIN repair_documents rd
+        ON rd.repair_request_id = rr.id
         WHERE c.username = %s
         ORDER BY rr.id DESC
     """, (session['username'],))
@@ -429,10 +484,163 @@ def my_requests():
 
     return render_template('my_requests.html', requests=requests)
 
+@app.route('/upload_document/<int:request_id>',
+           methods=['GET', 'POST'])
+def upload_document(request_id):
+
+    if 'role' not in session or session['role'] != 'admin':
+        return redirect('/login2')
+
+    if request.method == 'POST':
+
+        file = request.files.get('document')
+
+        if not file or file.filename == '':
+            flash('Please select a file.', 'error')
+            return redirect(request.url)
+
+        if file and allowed_file(file.filename):
+
+            filename = f"{request_id}_{secure_filename(file.filename)}"
+
+            filepath = os.path.join(
+                app.config['UPLOAD_FOLDER'],
+                filename
+            )
+
+            # connect database
+            db = get_db()
+            cursor = db.cursor()
+
+            # check if old document exists
+            cursor.execute("""
+                SELECT file_name
+                FROM repair_documents
+                WHERE repair_request_id=%s
+            """, (request_id,))
+
+            old_doc = cursor.fetchone()
+
+            # delete old file if exists
+            if old_doc:
+                old_path = os.path.join(
+                    app.config['UPLOAD_FOLDER'],
+                    old_doc[0]
+                )
+
+                if os.path.exists(old_path):
+                    os.remove(old_path)
+
+            # save new file
+            file.save(filepath)
+
+            # insert/update database
+            cursor.execute("""
+                INSERT INTO repair_documents
+                (repair_request_id, file_name)
+                VALUES (%s,%s)
+                ON DUPLICATE KEY UPDATE
+                file_name=%s
+            """, (request_id, filename, filename))
+
+            db.commit()
+            db.close()
+
+            flash(
+                'Document uploaded successfully.',
+                'success'
+            )
+
+            return redirect('/admin/requests')
+
+        flash('Invalid file type.', 'error')
+
+    return render_template(
+        'upload_document.html',
+        request_id=request_id
+    )
+
+@app.route('/download_document/<int:request_id>')
+def download_document(request_id):
+
+    if 'role' not in session:
+        return redirect('/login')
+
+    db = get_db()
+    cursor = db.cursor(dictionary=True)
+
+    cursor.execute("""
+        SELECT file_name
+        FROM repair_documents
+        WHERE repair_request_id=%s
+    """, (request_id,))
+
+    doc = cursor.fetchone()
+    db.close()
+
+    if not doc:
+        return "Document not found"
+
+    return send_from_directory(
+        app.config['UPLOAD_FOLDER'],
+        doc['file_name'],
+        as_attachment=True
+    )
+
+@app.route('/delete_document/<int:request_id>')
+def delete_document(request_id):
+
+    if 'role' not in session or session['role'] != 'admin':
+        return redirect('/login2')
+
+    db = get_db()
+    cursor = db.cursor(dictionary=True)
+
+    cursor.execute("""
+        SELECT file_name
+        FROM repair_documents
+        WHERE repair_request_id=%s
+    """, (request_id,))
+
+    doc = cursor.fetchone()
+
+    if doc:
+
+        filepath = os.path.join(
+            app.config['UPLOAD_FOLDER'],
+            doc['file_name']
+        )
+
+        if os.path.exists(filepath):
+            os.remove(filepath)
+
+        cursor.execute("""
+            DELETE FROM repair_documents
+            WHERE repair_request_id=%s
+        """, (request_id,))
+
+        db.commit()
+
+    db.close()
+
+    flash('Document deleted successfully.', 'success')
+
+    return redirect('/admin/requests')
+
 @app.route('/logout')
 def logout():
     session.clear()
+    flash('You have been logged out successfully.', 'success')
     return redirect('/')
 
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
+
+
+@app.errorhandler(500)
+def internal_server_error(e):
+    return render_template('500.html'), 500
+
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=5000,debug=True)
