@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Weights and Measures{% endblock %}</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/variables.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/responsive.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <div class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <div>
+
+           <div class="brand-name">
+
+    {{ settings.company_name or 'Weights & Measures' }}
+
+</div>
+
+<p>
+
+    Service & Repair Management
+
+</p>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+
+            <a href="/about"><i class="fa-solid fa-circle-info"></i> About Us</a>
+
+            <a href="/products"><i class="fa-solid fa-box"></i> Products</a>
+
+            <a href="/pricing"><i class="fa-solid fa-tag"></i> Pricing</a>
+
+            <a href="/contact"><i class="fa-solid fa-phone"></i> Contact</a>
+
+            <a href="/login"><i class="fa-solid fa-user"></i> Customer Login</a>
+
+            <a href="/login2"><i class="fa-solid fa-lock"></i> Admin Login</a>
+
+        </nav>
+
+    </div>
+
+    <div class="content">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+        <div class="flash-wrap">
+
+            {% for category,message in messages %}
+
+            <div class="flash {{ category }}">
+
+                {{ message }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        {% endwith %}
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

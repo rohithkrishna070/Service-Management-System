@@ -1,0 +1,142 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Add Annual Stamping
+{% endblock %}
+
+{% block page_title %}
+Add Annual Stamping
+{% endblock %}
+
+{% block page_subtitle %}
+Create a yearly stamping record for a customer
+{% endblock %}
+
+{% block topbar_actions %}
+
+<a href="{{ url_for('admin_stamping') }}"
+   class="btn btn-outline btn-sm">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back to Stamping
+
+</a>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>
+                Add Stamping Record
+            </h2>
+
+            <p>
+                Add the customer's latest stamping date.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST">
+
+        <div class="form-group">
+
+            <label for="customer_id">
+                Customer
+            </label>
+
+            <select
+                id="customer_id"
+                name="customer_id"
+                required>
+
+                <option value="">
+                    Select Customer
+                </option>
+
+                {% for customer in customers %}
+
+                <option value="{{ customer.id }}">
+
+                    {{ customer.name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="last_stamp_date">
+
+                Last Stamping Date
+
+            </label>
+
+            <input
+                type="date"
+                id="last_stamp_date"
+                name="last_stamp_date"
+                required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="remarks">
+
+                Remarks
+
+            </label>
+
+            <textarea
+                id="remarks"
+                name="remarks"
+                rows="4"
+                placeholder="Enter any additional remarks..."></textarea>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a
+                href="{{ url_for('admin_stamping') }}"
+                class="btn btn-outline">
+
+                Cancel
+
+            </a>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Stamping
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

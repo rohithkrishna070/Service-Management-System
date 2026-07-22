@@ -1,0 +1,256 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+
+Services
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="page-header">
+
+
+    <div>
+
+        <h1 class="section-title">
+
+            Services
+
+        </h1>
+
+
+        <p class="section-subtitle">
+
+            Manage services displayed on the website.
+
+        </p>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('add_service') }}"
+        class="btn btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Service
+
+    </a>
+
+
+</div>
+
+
+
+<div class="card">
+
+
+    <div class="card-header">
+
+        {{ services|length }} Service(s)
+
+    </div>
+
+
+
+    <div class="table-wrap">
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>Icon</th>
+
+                    <th>Title</th>
+
+                    <th>Description</th>
+
+                    <th>Price</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                {% for service in services %}
+
+
+                <tr>
+
+
+                    <td>
+
+
+                        {% if service.icon %}
+
+
+                        <i
+                            class="{{ service.icon }}"
+                            style="
+                            font-size:22px;
+                            color:var(--primary);
+                            "
+                        ></i>
+
+
+                        {% else %}
+
+
+                        <span class="text-muted">
+
+                            No Icon
+
+                        </span>
+
+
+                        {% endif %}
+
+
+                    </td>
+
+
+
+                    <td>
+
+
+                        <strong>
+
+                            {{ service.title }}
+
+                        </strong>
+
+
+                    </td>
+
+
+
+                    <td>
+
+                        {{ service.description
+                           or
+                           'No description'
+                        }}
+
+
+                    </td>
+
+
+
+                    <td>
+
+
+                        {% if service.price %}
+
+
+                            ₹{{ service.price }}
+
+
+                        {% else %}
+
+
+                            <span class="text-muted">
+
+                                Price not available
+
+                            </span>
+
+
+                        {% endif %}
+
+
+                    </td>
+
+
+
+                    <td>
+
+
+                        <a
+                            href="{{ url_for(
+                                'edit_service',
+                                service_id=service.id
+                            ) }}"
+                            class="btn btn-outline btn-sm"
+                        >
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Edit
+
+                        </a>
+
+
+
+                        <a
+                            href="{{ url_for(
+                                'delete_service',
+                                service_id=service.id
+                            ) }}"
+                            class="btn btn-danger btn-sm"
+                            onclick="
+                            return confirm(
+                            'Delete this service?'
+                            )"
+                        >
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+
+                    </td>
+
+
+                </tr>
+
+
+                {% else %}
+
+
+                <tr>
+
+
+                    <td
+                        colspan="5"
+                        class="text-center"
+                    >
+
+                        No services added yet.
+
+                    </td>
+
+
+                </tr>
+
+
+                {% endfor %}
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

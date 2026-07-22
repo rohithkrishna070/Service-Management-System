@@ -1,0 +1,140 @@
+{% extends "customer_base.html" %}
+
+{% block title %}
+My Annual Stamping
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="section-title">
+            Annual Stamping Record
+        </h1>
+
+        <p class="text-muted">
+            View your annual weights and measures stamping information.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-header">
+
+        Stamping Information
+
+    </div>
+
+    <div class="card-body">
+
+        {% if stamping %}
+
+        <table>
+
+            <tr>
+                <th>Customer Name</th>
+                <td>{{ stamping.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Last Stamping Date</th>
+                <td>{{ stamping.last_stamp_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Next Due Date</th>
+                <td>{{ stamping.next_due_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+
+                <td>
+
+                    {% if stamping.status == "Overdue" %}
+
+                        <span class="badge badge-danger">
+                            Overdue
+                        </span>
+
+                    {% elif stamping.status == "Due This Month" %}
+
+                        <span class="badge badge-warning">
+                            Due This Month
+                        </span>
+
+                    {% elif stamping.status == "Due Next Month" %}
+
+                        <span class="badge badge-info">
+                            Due Next Month
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge badge-success">
+                            {{ stamping.status }}
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>Contact Status</th>
+
+                <td>{{ stamping.contact_status }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Remarks</th>
+
+                <td>
+
+                    {{ stamping.remarks or "-" }}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <span class="icon">
+                📅
+            </span>
+
+            <h3>No Annual Stamping Record Found</h3>
+
+            <p>
+
+                Please contact the office for more information.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+
+{% endblock %}

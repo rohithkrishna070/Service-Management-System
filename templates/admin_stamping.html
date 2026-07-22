@@ -1,0 +1,293 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Annual Stamping Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="section-title">
+            Annual Stamping Dashboard
+        </h1>
+
+        <p class="section-subtitle">
+            Monitor annual stamping schedules and customer follow-ups.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('add_stamping') }}"
+       class="btn btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Stamping Record
+
+    </a>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search Customer..."
+                    value="{{ request.args.get('search','') }}"
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+
+        <h3>🔴 Overdue</h3>
+
+        <h2>{{ overdue }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>🟠 Due This Month</h3>
+
+        <h2>{{ due_this_month }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>🟡 Due Next Month</h3>
+
+        <h2>{{ due_next_month }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>⚪ Completed</h3>
+
+        <h2>{{ completed }}</h2>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-header">
+
+        Annual Stamping Records
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Customer</th>
+
+                    <th>Phone</th>
+
+                    <th>Last Stamping</th>
+
+                    <th>Next Due</th>
+
+                    <th>Status</th>
+
+                    <th>Contact Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for customer in stamping_records %}
+
+                <tr>
+
+                    <td>
+
+                        {{ customer.name }}
+
+                    </td>
+
+                    <td>
+
+                        {{ customer.phone }}
+
+                    </td>
+
+                    <td>
+
+                        {{ customer.last_stamp_date }}
+
+                    </td>
+
+                    <td>
+
+                        {{ customer.next_due_date }}
+
+                    </td>
+
+                    <td>
+
+                        {% if customer.status == "Overdue" %}
+
+                            <span class="badge badge-danger">
+
+                                {{ customer.status }}
+
+                            </span>
+
+                        {% elif customer.status == "Due This Month" %}
+
+                            <span class="badge badge-warning">
+
+                                {{ customer.status }}
+
+                            </span>
+
+                        {% elif customer.status == "Due Next Month" %}
+
+                            <span class="badge badge-info">
+
+                                {{ customer.status }}
+
+                            </span>
+
+                        {% elif customer.status == "Upcoming" %}
+
+                            <span class="badge badge-success">
+
+                                {{ customer.status }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ customer.contact_status }}
+
+                    </td>
+
+  <td class="action-column">
+
+    <div class="table-actions">
+
+        <a href="{{ url_for('update_stamping',
+                            stamp_id=customer.stamp_id) }}"
+           class="btn btn-outline btn-sm">
+
+            <i class="fa-solid fa-pen"></i>
+
+            Update
+
+        </a>
+
+        {% if customer.reminder_sent == 0 %}
+
+            <a href="{{ url_for('send_reminder',
+                                customer_id=customer.customer_id) }}"
+               class="btn btn-warning btn-sm">
+
+                <i class="fa-solid fa-bell"></i>
+
+                Send Reminder
+
+            </a>
+
+        {% else %}
+
+            <button class="btn btn-success btn-sm" disabled>
+
+                <i class="fa-solid fa-check"></i>
+
+                Reminder Sent
+
+            </button>
+
+        {% endif %}
+
+    </div>
+
+</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty-state">
+
+                            <span class="icon">
+
+                                📅
+
+                            </span>
+
+                            <p>
+
+                                No annual stamping records found.
+
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+{% if session['role'] == 'admin' %}
+    {% extends "admin_base.html" %}
+{% else %}
+    {% extends "customer_base.html" %}
+{% endif %}
+
+{% block title %}
+Repair Documents
+{% endblock %}
+
+{% block page_title %}
+Repair Documents
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>Repair Request #{{ request_id }}</h2>
+
+        <p class="text-muted">
+            Repair reports uploaded by the administrator.
+        </p>
+
+    </div>
+
+    {% if session['role'] == 'admin' %}
+
+        <a href="{{ url_for('admin_requests') }}"
+           class="btn btn-outline">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('my_requests') }}"
+           class="btn btn-outline">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-header">
+
+        Uploaded Documents
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>File Name</th>
+                    <th>Uploaded On</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for d in documents %}
+
+                <tr>
+
+                    <td>{{ d.file_name }}</td>
+
+                    <td>{{ d.uploaded_at }}</td>
+
+                    <td>
+
+                        <a href="{{ url_for('download_document', document_id=d.id) }}"
+                           class="btn btn-primary btn-sm">
+
+                            <i class="fa-solid fa-download"></i>
+
+                            Download
+
+                        </a>
+
+                        {% if session['role'] == 'admin' %}
+
+                        <a href="{{ url_for('delete_document', document_id=d.id) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this document?')">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="3">
+
+                        <div class="empty-state">
+
+                            <span class="icon">
+                                📄
+                            </span>
+
+                            <p>
+
+                                No documents uploaded.
+
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

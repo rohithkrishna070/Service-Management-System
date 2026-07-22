@@ -1,0 +1,162 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Pricing
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="section-title">
+            Pricing
+        </h1>
+
+        <p class="section-subtitle">
+            Manage repair and service pricing displayed on the website.
+        </p>
+
+    </div>
+
+    <a
+        href="{{ url_for('add_pricing') }}"
+        class="btn btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Pricing
+
+    </a>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-header">
+
+        {{ pricing|length }} Pricing Item(s)
+
+    </div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Title</th>
+
+                    <th>Description</th>
+
+                    <th>Price</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in pricing %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ item.title }}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+
+                        {{ item.description or 'No description' }}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if item.price %}
+
+                            ₹{{ item.price }}
+
+                        {% else %}
+
+                            Price not available
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="{{ url_for(
+                                'edit_pricing',
+                                pricing_id=item.id
+                            ) }}"
+                            class="btn btn-outline btn-sm">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Edit
+
+                        </a>
+
+
+                        <a
+                            href="{{ url_for(
+                                'delete_pricing',
+                                pricing_id=item.id
+                            ) }}"
+                            class="btn btn-danger btn-sm"
+                            onclick="return confirm('Delete this pricing item?');">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td
+                        colspan="4"
+                        class="text-center">
+
+                        No pricing items added yet.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

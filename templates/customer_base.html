@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}{% endblock %}</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/variables.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/responsive.css') }}">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+
+<div class="sidebar-brand">
+
+<div class="brand-icon">
+<i class="fa-solid fa-scale-balanced"></i>
+</div>
+
+<div>
+
+<div class="brand-name">
+Weights and Measures
+</div>
+
+<div class="brand-sub">
+Customer Portal
+</div>
+
+</div>
+
+</div>
+
+<nav>
+
+<a href="/request">
+<i class="fa-solid fa-plus-circle"></i>
+New Request
+</a>
+
+<a href="/my_requests">
+<i class="fa-solid fa-list"></i>
+My Requests
+</a>
+
+<a href="{{ url_for('notifications') }}">
+
+    <i class="fa-solid fa-bell"></i>
+
+    Notifications
+
+    {% if unread_notifications > 0 %}
+
+        <span class="badge badge-danger">
+
+            {{ unread_notifications }}
+
+        </span>
+
+    {% endif %}
+
+</a>
+
+<a href="{{ url_for('my_stamping') }}">
+<i class="fa-solid fa-calendar"></i>
+Annual Stamping
+</a>
+
+<a href="/logout">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</nav>
+
+</div>
+
+<div class="content">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<div class="flash-wrap">
+
+{% for cat,msg in messages %}
+<div class="flash {{ cat }}">
+{{ msg }}
+</div>
+{% endfor %}
+
+</div>
+
+{% endif %}
+{% endwith %}
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

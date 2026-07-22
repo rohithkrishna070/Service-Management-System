@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+    {% block title %}
+    Admin Panel
+    {% endblock %}
+</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/variables.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/admin.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/responsive.css') }}">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+{% block extra_css %}
+{% endblock %}
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="admin-sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    Weights & Measures
+                </div>
+
+                <div class="brand-sub">
+                    Admin Panel
+                </div>
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="{% if request.endpoint=='admin_dashboard' %}active{% endif %}">
+
+                <i class="fa-solid fa-table-columns"></i>
+
+                Dashboard
+
+            </a>
+
+            <a href="{{ url_for('admin_requests') }}"
+               class="{% if request.endpoint=='admin_requests' %}active{% endif %}">
+
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                Repair Requests
+
+            </a>
+
+            <a href="{{ url_for('admin_workers') }}"
+               class="{% if request.endpoint=='admin_workers' or request.endpoint=='add_worker' %}active{% endif %}">
+
+                <i class="fa-solid fa-users"></i>
+
+                Workers
+
+            </a>
+
+            <a href="{{ url_for('admin_stamping') }}"
+               class="{% if 'stamping' in request.endpoint %}active{% endif %}">
+
+                <i class="fa-solid fa-stamp"></i>
+
+                Annual Stamping
+
+            </a>
+
+            <a href="{{ url_for('admin_customers') }}"
+               class="{% if 'customer' in request.endpoint %}active{% endif %}">
+
+                <i class="fa-solid fa-user-group"></i>
+
+                Customers
+
+            </a>
+
+            <a href="{{ url_for('website_settings') }}"
+   class="{% if request.endpoint=='website_settings' %}active{% endif %}">
+
+    <i class="fa-solid fa-globe"></i>
+
+    Website Settings
+
+</a>
+
+<a href="{{ url_for('admin_products') }}"
+   class="{% if 'product' in request.endpoint %}active{% endif %}">
+
+    <i class="fa-solid fa-box"></i>
+
+    Products
+
+</a>
+
+<a href="{{ url_for('admin_services') }}">
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    Services
+</a>
+
+<a href="{{ url_for('admin_pricing') }}">
+    <i class="fa-solid fa-tags"></i>
+    Pricing
+</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="{{ url_for('logout') }}"
+               class="btn btn-outline btn-sm"
+               style="width:100%;justify-content:center;">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="admin-main">
+
+        <div class="topbar">
+
+            <div>
+
+                <div class="page-title">
+
+                    {% block page_title %}
+                    Dashboard
+                    {% endblock %}
+
+                </div>
+
+                <div class="page-sub">
+
+                    {% block page_subtitle %}
+                    Welcome {{ session.username }}
+                    {% endblock %}
+
+                </div>
+
+            </div>
+
+            {% block topbar_actions %}
+            {% endblock %}
+
+        </div>
+
+        <div class="admin-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+            <div class="flash-wrap">
+
+                {% for cat,msg in messages %}
+
+                <div class="flash {{ cat }}">
+                    {{ msg }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,243 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+
+Products
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="page-header">
+
+
+    <div>
+
+        <h1 class="section-title">
+
+            Products
+
+        </h1>
+
+
+        <p class="section-subtitle">
+
+            Manage products displayed on the website.
+
+        </p>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('add_product') }}"
+        class="btn btn-primary">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Product
+
+    </a>
+
+
+</div>
+
+
+<div class="card">
+
+
+    <div class="card-header">
+
+        {{ products|length }} Product(s)
+
+    </div>
+
+
+    <div class="table-wrap">
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>Image</th>
+
+                    <th>Name</th>
+
+                    <th>Description</th>
+
+                    <th>Price</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                {% for product in products %}
+
+
+                <tr>
+
+
+                    <td>
+
+
+                        {% if product.image %}
+
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename=
+                                'uploads/products/'
+                                ~ product.image
+                            ) }}"
+                            width="70"
+                            height="70"
+                            style="
+                            object-fit:cover;
+                            border-radius:8px;
+                            ">
+
+
+                        {% else %}
+
+
+                        <span class="text-muted">
+
+                            No Image
+
+                        </span>
+
+
+                        {% endif %}
+
+
+                    </td>
+
+
+                    <td>
+
+                        <strong>
+
+                            {{ product.name }}
+
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+
+                        {{ product.description
+                           or
+                           'No description'
+                        }}
+
+                    </td>
+
+
+                    <td>
+
+
+                        {% if product.price %}
+
+                            ₹{{ product.price }}
+
+                        {% else %}
+
+                            <span class="text-muted">
+
+                                Price not available
+
+                            </span>
+
+                        {% endif %}
+
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="{{ url_for(
+                                'edit_product',
+                                product_id=product.id
+                            ) }}"
+                            class="btn btn-outline btn-sm">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Edit
+
+                        </a>
+
+
+                        <a
+                            href="{{ url_for(
+                                'delete_product',
+                                product_id=product.id
+                            ) }}"
+                            class="btn btn-danger btn-sm"
+                            onclick="
+                            return confirm(
+                            'Delete this product?'
+                            )">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+
+                {% else %}
+
+
+                <tr>
+
+
+                    <td
+                        colspan="5"
+                        class="text-center">
+
+                        No products added yet.
+
+                    </td>
+
+
+                </tr>
+
+
+                {% endfor %}
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

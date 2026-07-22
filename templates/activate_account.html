@@ -1,0 +1,109 @@
+{% extends "auth_base.html" %}
+
+{% block title %}
+Activate Account
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrap">
+
+<div class="auth-card">
+
+<div class="auth-logo">
+
+<div class="auth-logo-icon">
+<i class="fa-solid fa-user-check"></i>
+</div>
+
+<h2>Activate Account</h2>
+
+<p>Create your password to activate your account.</p>
+
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<div class="flash-wrap">
+
+{% for category,message in messages %}
+<div class="flash {{ category }}">{{ message }}</div>
+{% endfor %}
+
+</div>
+
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="form-group">
+
+<label>Username</label>
+
+<input
+type="text"
+name="username"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Phone Number</label>
+
+<input
+type="text"
+name="phone"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Create Password</label>
+
+<input
+type="password"
+name="password"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Confirm Password</label>
+
+<input
+type="password"
+name="confirm_password"
+required>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-primary btn-block">
+
+Activate Account
+
+</button>
+
+</form>
+
+<p
+style="text-align:center;
+margin-top:20px;">
+
+<a href="{{ url_for('login') }}">
+← Back to Login
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+{% endblock %}

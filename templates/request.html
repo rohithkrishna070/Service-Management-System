@@ -1,79 +1,154 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request Service – Weights and Measures</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body>
-<div class="layout">
-  <div class="sidebar">
-    <div class="sidebar-brand">
-      <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-      <div><div class="brand-name">Weights and Measures</div><div class="brand-sub">Enterprise</div></div>
-    </div>
-    <nav>
-      <a href="/request" class="active"><i class="fa-solid fa-plus-circle"></i> New Request</a>
-      <a href="/my_requests"><i class="fa-solid fa-list"></i> My Requests</a>
-      <a href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
-    </nav>
-  </div>
-  <div class="content">
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}<div class="flash-wrap">{% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
-    {% endwith %}
-    <div class="page-header">
-      <h1 class="section-title" style="margin-bottom:0;">Submit Service Request</h1>
-    </div>
-    <div class="card" style="max-width:560px;">
-      <div class="card-header">Fill in your machine and problem details</div>
-      <div class="card-body">
-        <form method="POST" action="/request">
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" name="name" placeholder="Your full name" required style="max-width:100%;">
-          </div>
-          <div class="form-group">
-            <label>Phone Number</label>
-            <input type="tel" name="phone" placeholder="e.g. 9876543210" required style="max-width:100%;">
-          </div>
-          <div class="form-group">
-            <label>Address</label>
-            <textarea name="address" placeholder="Your full address" required style="max-width:100%;"></textarea>
-          </div>
-          <div class="form-group">
-            <label>Machine Type</label>
-            <select name="machine_type" required style="max-width:100%;">
-              <option value="">Select machine type…</option>
-              <option>Weighbridge</option>
-              <option>Truck Weighbridge</option>
-              <option>Platform Scale</option>
-              <option>Bench Scale</option>
-              <option>Floor Scale</option>
-              <option>Hanging Scale</option>
-              <option>Load Cell</option>
-              <option>Digital Weighing Machine</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Problem Description</label>
-            <textarea name="problem" placeholder="Describe the issue in detail…" required style="max-width:100%;"></textarea>
-          </div>
-          <div class="form-group">
-            <label>Preferred Service Date</label>
-            <input type="date" name="preferred_date" required style="max-width:100%;">
-          </div>
-          <div style="display:flex;gap:12px;margin-top:8px;">
-            <button type="submit" class="btn btn-primary">
-              <i class="fa-solid fa-paper-plane"></i> Submit Request
-            </button>
-            <a href="/my_requests" class="btn btn-outline">Cancel</a>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
+{% extends "customer_base.html" %}
+
+{% block title %}
+Request Service
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h1 class="section-title">
+        Submit Service Request
+    </h1>
+
 </div>
-</body></html>
+
+<div class="card" style="max-width:700px;">
+
+    <div class="card-header">
+        Fill in your machine details
+    </div>
+
+    <div class="card-body">
+
+        <form
+            id="requestForm"
+            method="POST"
+            action="/request"
+            enctype="multipart/form-data">
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your full name"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="9876543210"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Address</label>
+
+                <textarea
+                    name="address"
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Machine Type</label>
+
+                <select
+                    name="machine_type"
+                    required>
+
+                    <option value="">Select Machine</option>
+
+                    <option>Weighbridge</option>
+                    <option>Truck Weighbridge</option>
+                    <option>Platform Scale</option>
+                    <option>Bench Scale</option>
+                    <option>Floor Scale</option>
+                    <option>Hanging Scale</option>
+                    <option>Load Cell</option>
+                    <option>Digital Weighing Machine</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Problem Description</label>
+
+                <textarea
+                    name="problem"
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Preferred Service Date</label>
+
+                <input
+                    type="date"
+                    name="preferred_date"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Upload Photos / Documents (Optional)
+                </label>
+
+                <input
+                    type="file"
+                    name="customer_files"
+                    multiple
+                    accept="image/*,.pdf,.doc,.docx">
+
+                <small>
+                    You may upload multiple files.
+                </small>
+
+            </div>
+
+            <div style="display:flex;gap:15px;">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Submit Request
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{{ url_for('static', filename='js/requests.js') }}"></script>
+
+{% endblock %}

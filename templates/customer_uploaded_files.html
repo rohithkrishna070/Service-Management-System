@@ -1,0 +1,122 @@
+{% extends "customer_base.html" %}
+
+{% block title %}
+My Uploaded Files
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="section-title">
+            My Uploaded Files
+        </h1>
+
+        <p class="text-muted">
+            Files you uploaded while submitting your repair requests.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('my_requests') }}"
+       class="btn btn-outline">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Requests
+
+    </a>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-header">
+
+        Uploaded Files
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>File Name</th>
+
+                    <th>Download</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for file in files %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ file.original_name }}</td>
+
+                    <td>
+
+                        <a href="{{ url_for('download_my_file', file_id=file.id) }}"
+                           class="btn btn-primary btn-sm">
+
+                            <i class="fa-solid fa-download"></i>
+
+                            Download
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="3">
+
+                        <div class="empty-state">
+
+                            <span class="icon">
+                                📂
+                            </span>
+
+                            <p>
+                                You haven't uploaded any files yet.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+
+{% endblock %}

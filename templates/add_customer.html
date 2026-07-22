@@ -1,0 +1,121 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Add Customer
+{% endblock %}
+
+{% block page_title %}
+Add Customer
+{% endblock %}
+
+{% block page_subtitle %}
+Register a new customer into the system.
+{% endblock %}
+
+{% block topbar_actions %}
+
+<a href="{{ url_for('admin_customers') }}"
+   class="btn btn-outline">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back
+
+</a>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header">
+
+        Customer Information
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>Customer Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter customer name"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Enter phone number"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Address</label>
+
+                <textarea
+                    name="address"
+                    rows="4"
+                    placeholder="Enter customer address"
+                    required></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Choose username"
+                    required>
+
+            </div>
+
+
+            <div style="display:flex;gap:12px;">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Save Customer
+
+                </button>
+
+                <a href="{{ url_for('admin_customers') }}"
+                   class="btn btn-outline">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "customer_base.html" %}
+
+{% block title %}
+Notifications
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h1 class="section-title">
+        Notifications
+    </h1>
+
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+
+        Your Notifications
+
+    </div>
+
+    <div class="card-body">
+
+        {% if notifications %}
+
+            {% for n in notifications %}
+
+            <div class="card"
+                 style="margin-bottom:15px;">
+
+                <div class="card-body">
+
+                    <h4>
+
+                        {{ n.title }}
+
+                    </h4>
+
+                    <p>
+
+                        {{ n.message }}
+
+                    </p>
+
+                    <small>
+
+                        {{ n.created_at }}
+
+                    </small>
+
+                    <br><br>
+
+                    {% if not n.is_read %}
+
+                    <a href="{{ url_for('mark_notification_read',
+                                        notification_id=n.notification_id) }}"
+                       class="btn btn-primary btn-sm">
+
+                        Mark as Read
+
+                    </a>
+
+                    {% else %}
+
+                    <span class="badge badge-success">
+
+                        Read
+
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <span class="icon">
+                    🔔
+                </span>
+
+                <p>
+
+                    No notifications.
+
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

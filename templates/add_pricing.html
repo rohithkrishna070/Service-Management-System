@@ -1,0 +1,105 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Add Pricing
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="section-title">
+            Add Pricing
+        </h1>
+
+        <p class="section-subtitle">
+            Add a repair or service price.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card" style="max-width:700px;">
+
+    <div class="card-body">
+
+        <form
+            method="POST">
+
+
+            <div class="form-group">
+
+                <label>
+                    Title *
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Example: Calibration"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                    placeholder="Optional description">
+                </textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Price
+                </label>
+
+                <input
+                    type="number"
+                    name="price"
+                    step="0.01"
+                    min="0"
+                    placeholder="Example: 1000">
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Pricing
+
+            </button>
+
+
+            <a
+                href="{{ url_for('admin_pricing') }}"
+                class="btn btn-outline">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

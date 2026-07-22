@@ -1,0 +1,264 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Website Settings
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="section-title">
+            Website Settings
+        </h1>
+
+        <p class="section-subtitle">
+            Manage your website information.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card" style="max-width:900px;">
+
+<div class="card-header">
+
+Website Information
+
+</div>
+
+<div class="card-body">
+
+<form method="POST" enctype="multipart/form-data">
+
+
+<div class="form-group">
+
+<label>Company Name</label>
+
+<input
+type="text"
+name="company_name"
+value="{{ settings.company_name or '' }}">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Office Address</label>
+
+<textarea
+name="office_address"
+rows="3">{{ settings.office_address or '' }}</textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Phone Number</label>
+
+<input
+type="text"
+name="phone"
+value="{{ settings.phone or '' }}">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+value="{{ settings.email or '' }}">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Working Hours</label>
+
+<input
+type="text"
+name="working_hours"
+value="{{ settings.working_hours or '' }}">
+
+</div>
+
+
+<div class="form-group">
+
+<label>About Us</label>
+
+<textarea
+name="about_us"
+rows="5">{{ settings.about_us or '' }}</textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Hero Title</label>
+
+<input
+type="text"
+name="hero_title"
+value="{{ settings.hero_title or '' }}">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Hero Subtitle</label>
+
+<textarea
+name="hero_subtitle"
+rows="3">{{ settings.hero_subtitle or '' }}</textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Footer Text</label>
+
+<input
+type="text"
+name="footer_text"
+value="{{ settings.footer_text or '' }}">
+
+</div>
+
+
+<div class="form-group">
+
+<label>Google Maps Embed Link</label>
+
+<textarea
+name="google_map"
+rows="4">{{ settings.google_map or '' }}</textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>Office Status</label>
+
+<select name="office_status">
+
+<option value="Open"
+{% if settings.office_status=="Open" %}selected{% endif %}>
+Open
+</option>
+
+<option value="Closed"
+{% if settings.office_status=="Closed" %}selected{% endif %}>
+Closed
+</option>
+
+<option value="Holiday"
+{% if settings.office_status=="Holiday" %}selected{% endif %}>
+Holiday
+</option>
+
+<option value="Emergency Service Only"
+{% if settings.office_status=="Emergency Service Only" %}selected{% endif %}>
+Emergency Service Only
+</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Announcement</label>
+
+<textarea
+name="announcement"
+rows="4">{{ settings.announcement or '' }}</textarea>
+
+</div>
+
+<hr>
+
+<div class="form-group">
+
+<label>Company Logo</label>
+
+<input
+type="file"
+name="logo"
+accept="image/*">
+
+{% if settings.logo %}
+
+<br><br>
+
+<img
+src="{{ url_for(
+    'static',
+    filename='uploads/logos/' ~ settings.logo
+) }}"
+width="140">
+
+{% endif %}
+
+</div>
+
+
+<div class="form-group">
+
+<label>Hero Image</label>
+
+<input
+type="file"
+name="hero_image"
+accept="image/*">
+
+{% if settings.hero_image %}
+
+<br><br>
+
+<img
+src="{{ url_for(
+    'static',
+    filename='uploads/hero/' ~ settings.hero_image
+) }}"
+width="250">
+
+{% endif %}
+
+</div>
+
+</div>
+
+
+<button
+type="submit"
+class="btn btn-primary">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Changes
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

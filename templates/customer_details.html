@@ -1,0 +1,520 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Customer Details
+{% endblock %}
+
+{% block page_title %}
+Customer Details
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h2>{{ customer.name }}</h2>
+        <p class="text-muted">
+            Complete customer profile
+        </p>
+    </div>
+
+    <div>
+
+        <a href="{{ url_for('edit_customer', customer_id=customer.id) }}"
+           class="btn btn-primary">
+
+            <i class="fa-solid fa-pen"></i>
+            Edit Customer
+
+        </a>
+
+        <a href="{{ url_for('admin_customers') }}"
+           class="btn btn-outline">
+
+            Back
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CUSTOMER INFO ================= -->
+
+<div class="card">
+
+    <div class="card-header">
+        Customer Information
+    </div>
+
+    <div class="card-body">
+
+        <div class="grid grid-2">
+
+            <div>
+
+                <p><strong>Name</strong><br>{{ customer.name }}</p>
+
+                <p><strong>Phone</strong><br>{{ customer.phone }}</p>
+
+                <p><strong>Username</strong><br>{{ customer.username }}</p>
+
+            </div>
+
+            <div>
+
+                <p><strong>Address</strong><br>{{ customer.address }}</p>
+
+                <p>
+
+                    <strong>Account Status</strong><br>
+
+                    {% if customer.account_status=="Active" %}
+                        <span class="badge badge-success">
+                            Active
+                        </span>
+                    {% else %}
+                        <span class="badge badge-danger">
+                            {{ customer.account_status }}
+                        </span>
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+            Total Repairs
+        </div>
+
+        <div class="stat-value">
+            {{ total_repairs }}
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+            Completed
+        </div>
+
+        <div class="stat-value">
+            {{ completed }}
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+            Pending
+        </div>
+
+        <div class="stat-value">
+            {{ pending }}
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+            Assigned
+        </div>
+
+        <div class="stat-value">
+            {{ assigned }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= STAMPING ================= -->
+
+<div class="card">
+
+    <div class="card-header">
+        Annual Stamping
+    </div>
+
+    <div class="card-body">
+
+        {% if stamping %}
+
+        <table class="table">
+
+            <tr>
+                <th>Last Stamp</th>
+                <td>{{ stamping.last_stamp_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Next Due</th>
+                <td>{{ stamping.next_due_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td>{{ stamping.status }}</td>
+            </tr>
+
+            <tr>
+                <th>Contact Status</th>
+                <td>{{ stamping.contact_status }}</td>
+            </tr>
+
+            <tr>
+                <th>Remarks</th>
+                <td>{{ stamping.remarks }}</td>
+            </tr>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <span class="icon">
+                📅
+            </span>
+
+            <p>No Annual Stamping Record.</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ================= REPAIR HISTORY ================= -->
+
+<div class="card">
+
+    <div class="card-header">
+        Repair History
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Machine</th>
+                <th>Problem</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Payment</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for repair in repairs %}
+
+            <tr>
+
+                <td>#{{ repair.id }}</td>
+
+                <td>{{ repair.machine_type }}</td>
+
+                <td>{{ repair.problem }}</td>
+
+                <td>{{ repair.status }}</td>
+
+                <td>{{ repair.preferred_date }}</td>
+
+                <td>{{ repair.payment_status }}</td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="6">
+
+                    <div class="empty-state">
+
+                        <span class="icon">🛠</span>
+
+                        <p>No repair history.</p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CUSTOMER FILES ================= -->
+
+<div class="card">
+
+    <div class="card-header">
+        Customer Uploaded Files
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Request</th>
+
+                <th>File</th>
+
+                <th>Uploaded</th>
+
+                <th>Download</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for file in customer_files %}
+
+            <tr>
+
+                <td>#{{ file.request_id }}</td>
+
+                <td>{{ file.original_name }}</td>
+
+                <td>{{ file.uploaded_at }}</td>
+
+                <td>
+
+                    <a href="{{ url_for('download_customer_file', file_id=file.id) }}"
+                       class="btn btn-outline btn-sm">
+
+                        Download
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="4">
+
+                    No uploaded files.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ================= REPAIR REPORTS ================= -->
+
+<div class="card">
+
+    <div class="card-header">
+        Repair Reports
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Request</th>
+
+                <th>Machine</th>
+
+                <th>Uploaded</th>
+
+                <th>Download</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for report in repair_reports %}
+
+            <tr>
+
+                <td>#{{ report.request_id }}</td>
+
+                <td>{{ report.machine_type }}</td>
+
+                <td>{{ report.uploaded_at }}</td>
+
+                <td>
+
+                    <a href="{{ url_for('download_document', document_id=report.id) }}"
+                       class="btn btn-outline btn-sm">
+
+                        Download
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="4">
+
+                    No reports uploaded.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TIMELINE ================= -->
+
+<div class="card">
+
+    <div class="card-header">
+        Customer Timeline
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Date</th>
+
+                <th>Event</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in timeline %}
+
+            <tr>
+
+                <td>{{ item.event_date }}</td>
+
+                <td>{{ item.event }}</td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="2">
+
+                    No timeline available.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<div class="btn-group">
+
+    <a href="{{ url_for('edit_customer', customer_id=customer.id) }}"
+       class="btn btn-primary">
+
+        Edit Customer
+
+    </a>
+
+    <a href="{{ url_for('delete_customer', customer_id=customer.id) }}"
+       class="btn btn-danger"
+       onclick="return confirm('Delete this customer permanently?')">
+
+        Delete Customer
+
+    </a>
+
+</div>
+
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+
+{% endblock %}

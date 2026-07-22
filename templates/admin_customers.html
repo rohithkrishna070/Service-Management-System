@@ -1,0 +1,230 @@
+{% extends "admin_base.html" %}
+
+{% block title %}
+Customer Management
+{% endblock %}
+
+{% block page_title %}
+Customer Management
+{% endblock %}
+
+{% block page_subtitle %}
+Manage all registered customers
+{% endblock %}
+
+{% block topbar_actions %}
+
+<a href="{{ url_for('add_customer') }}"
+   class="btn btn-primary">
+
+    <i class="fa-solid fa-user-plus"></i>
+
+    Add Customer
+
+</a>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header">
+
+        {{ customers|length }} Customer(s)
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Name</th>
+
+                <th>Phone</th>
+
+                <th>Username</th>
+
+                <th>Account</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for customer in customers %}
+
+            <tr>
+
+                <td>
+
+                    #{{ "%04d"|format(customer.id) }}
+
+                </td>
+
+                <td>
+
+                    <a href="{{ url_for('customer_details',
+                                        customer_id=customer.id) }}"
+                       style="font-weight:600;">
+
+                        {{ customer.name }}
+
+                    </a>
+
+                </td>
+
+                <td>
+
+                    {{ customer.phone }}
+
+                </td>
+
+                <td>
+
+                    {{ customer.username }}
+
+                </td>
+
+                <td>
+
+                    {% if customer.account_status=="Activated" %}
+
+                    <span class="badge badge-completed">
+
+                        Activated
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge badge-pending">
+
+                        Pending
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if customer.customer_status=="Active" %}
+
+                    <span class="badge badge-completed">
+
+                        Active
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge badge-pending">
+
+                        Inactive
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+
+                        <a href="{{ url_for('edit_customer',
+                                            customer_id=customer.id) }}"
+                           class="btn btn-outline btn-sm">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Edit
+
+                        </a>
+
+                        {% if customer.customer_status=="Active" %}
+
+                        <a href="{{ url_for('deactivate_customer',
+                                            customer_id=customer.id) }}"
+                           class="btn btn-sm"
+                           style="background:#ef4444;color:white;"
+                           onclick="return confirm('Deactivate this customer?')">
+
+                            <i class="fa-solid fa-user-slash"></i>
+
+                            Deactivate
+
+                        </a>
+
+                        {% else %}
+
+                        <a href="{{ url_for('activate_customer_admin',
+                                            customer_id=customer.id) }}"
+                           class="btn btn-sm"
+                           style="background:#16a34a;color:white;"
+                           onclick="return confirm('Activate this customer?')">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                            Activate
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="7">
+
+                    <div class="empty-state">
+
+                        <span class="icon">
+
+                            👥
+
+                        </span>
+
+                        <p>
+
+                            No customers found.
+
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

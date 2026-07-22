@@ -1,0 +1,316 @@
+/* ==========================================================
+   LARGE LAPTOPS
+========================================================== */
+
+@media (max-width:1400px){
+
+.container{
+    width:95%;
+}
+
+.content{
+    padding:30px;
+}
+
+.admin-content{
+    padding:30px;
+}
+
+}
+/* ==========================================================
+   LAPTOP
+========================================================== */
+
+@media (max-width:1200px){
+
+.grid-4{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.stats-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.dashboard-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.worker-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.profile-grid{
+
+    grid-template-columns:300px 1fr;
+
+}
+
+}
+/* ==========================================================
+   TABLETS
+========================================================== */
+
+@media (max-width:992px){
+
+.layout{
+
+    flex-direction:column;
+
+}
+
+.content{
+
+    margin-left:0;
+
+    padding:25px;
+
+}
+
+.admin-main{
+
+    margin-left:0;
+
+}
+
+.sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+.admin-sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+.grid-3{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.grid-2{
+
+    grid-template-columns:1fr;
+
+}
+
+.stats-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.dashboard-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.profile-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.hero h1{
+
+    font-size:38px;
+
+}
+
+.hero p{
+
+    font-size:16px;
+
+}
+
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width:768px){
+
+body{
+
+    font-size:14px;
+
+}
+
+.content{
+
+    padding:20px;
+
+}
+
+.admin-content{
+
+    padding:20px;
+
+}
+
+.hero{
+
+    padding:50px 0;
+
+}
+
+.hero h1{
+
+    font-size:32px;
+
+}
+
+.hero-buttons{
+
+    flex-direction:column;
+
+}
+
+.hero-buttons .btn{
+
+    width:100%;
+
+}
+
+.grid-4{
+
+    grid-template-columns:1fr;
+
+}
+
+.grid-3{
+
+    grid-template-columns:1fr;
+
+}
+
+.worker-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.services{
+
+    grid-template-columns:1fr;
+
+}
+
+.topbar{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+    height:auto;
+
+    padding:20px;
+
+}
+
+.search-bar input{
+
+    width:100%;
+
+}
+
+table{
+
+    font-size:13px;
+
+}
+
+.btn{
+
+    width:100%;
+
+    justify-content:center;
+
+}
+
+}
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width:480px){
+
+.hero h1{
+
+    font-size:28px;
+
+}
+
+.section-title{
+
+    font-size:24px;
+
+}
+.section-spacing{
+
+margin-bottom:35px;
+
+}
+
+.card-body{
+
+    padding:18px;
+
+}
+
+.card-header{
+
+    padding:16px;
+
+}
+.card-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+gap:25px;
+
+}
+
+.profile-avatar{
+
+    width:90px;
+
+    height:90px;
+
+    font-size:36px;
+
+}
+
+.stat-number{
+
+    font-size:28px;
+
+}
+
+}
+

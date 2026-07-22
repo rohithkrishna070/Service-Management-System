@@ -1,54 +1,163 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Assign Worker – Weights and Measures Admin</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
-</head>
-<body>
-<div class="admin-layout">
-  <div class="admin-sidebar">
-    <div class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-      <div><div class="brand-name">Weights and Measures</div><div class="brand-sub">Admin Panel</div></div>
+{% extends "admin_base.html" %}
+
+{% block title %}
+Assign Worker
+{% endblock %}
+
+{% block page_title %}
+Assign Worker
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header">
+        Assign Worker to Repair Request
     </div>
-    <nav>
-      <a href="/admin/dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
-      <a href="/admin/requests" class="active"><i class="fa-solid fa-wrench"></i> Repair Requests</a>
-      <a href="/admin/workers"><i class="fa-solid fa-hard-hat"></i> Workers</a>
-    </nav>
-    <div class="sidebar-footer">
-      <a href="/logout" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">
-        <i class="fa-solid fa-right-from-bracket"></i> Logout
-      </a>
-    </div>
-  </div>
-  <div class="admin-main">
-    <div class="topbar"><div class="page-title">Assign Worker to Request</div></div>
-    <div class="admin-content">
-      <div class="card" style="max-width:420px;">
-        <div class="card-header">Select a Technician</div>
-        <div class="card-body">
-          <form method="POST">
-            <div class="form-group">
-              <label>Available Workers</label>
-              <select name="worker_id" required style="max-width:100%;">
-                <option value="">Select a worker…</option>
-                {% for worker in workers %}
-                <option value="{{ worker.id }}">{{ worker.name }} — {{ worker.phone }}</option>
-                {% endfor %}
-              </select>
+
+    <div class="card-body">
+
+        <div class="grid grid-2">
+
+            <!-- Request Information -->
+
+            <div>
+
+                <h3>Request Details</h3>
+
+                <table class="table">
+
+                    <tr>
+                        <th>Customer</th>
+                        <td>{{ request.customer_name }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Machine</th>
+                        <td>{{ request.machine_type }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Problem</th>
+                        <td>{{ request.problem }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Preferred Date</th>
+                        <td>{{ request.preferred_date }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td>
+                            <span class="badge badge-warning">
+                                {{ request.status }}
+                            </span>
+                        </td>
+                    </tr>
+
+                </table>
+
             </div>
-            <div style="display:flex;gap:12px;">
-              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-check"></i> Assign</button>
-              <a href="/admin/requests" class="btn btn-outline">Cancel</a>
+
+            <!-- Assignment Form -->
+
+            <div>
+
+                <form method="POST">
+
+                    <div class="form-group">
+
+                        <label>Select Worker</label>
+
+                        <select
+                            name="worker_id"
+                            class="form-control"
+                            required
+                        >
+
+                            <option value="">
+                                Choose Worker
+                            </option>
+
+                            {% for worker in workers %}
+
+                            <option value="{{ worker.id }}">
+
+                                {{ worker.name }}
+
+                                {% if worker.phone %}
+                                    ({{ worker.phone }})
+                                {% endif %}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Assign Date</label>
+
+                        <input
+                            type="date"
+                            name="assigned_date"
+                            class="form-control"
+                            value="{{ today }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Remarks</label>
+
+                        <textarea
+                            name="remarks"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Optional remarks..."
+                        ></textarea>
+
+                    </div>
+
+                    <div class="btn-group">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                            Assign Worker
+
+                        </button>
+
+                        <a
+                            href="{{ url_for('admin_requests') }}"
+                            class="btn btn-outline"
+                        >
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+                </form>
+
             </div>
-          </form>
+
         </div>
-      </div>
+
     </div>
-  </div>
+
 </div>
-</body></html>
+
+{% endblock %}

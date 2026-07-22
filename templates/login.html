@@ -1,42 +1,104 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Login – Weights and Measures</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body>
-<div class="auth-wrap">
-  <div class="auth-card">
-    <div class="auth-logo">
-      <div class="auth-logo-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-      <h2>Customer Login</h2>
-      <p>Sign in to manage your service requests</p>
+{% extends "base.html" %}
+
+{% block title %}
+Customer Login
+{% endblock %}
+
+{% block content %}
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-header">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <h1>
+                Customer Login
+            </h1>
+
+            <p>
+                Sign in to manage your service requests
+            </p>
+
+        </div>
+
+
+        <form method="POST"
+              class="login-form">
+
+            <div>
+
+                <label>
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    required>
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Sign In
+
+            </button>
+
+        </form>
+
+
+        <div class="login-divider"></div>
+
+
+        <div class="login-links">
+
+            <div>
+                New customer?
+                <a href="{{ url_for('register') }}">
+                    Create an account
+                </a>
+            </div>
+
+            <div>
+                Already added by admin?
+                <a href="{{ url_for('activate_account') }}">
+                    Activate Account
+                </a>
+            </div>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="login-back">
+
+            ← Back to Home
+
+        </a>
+
     </div>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}<div class="flash-wrap">{% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
-    {% endwith %}
-    <form method="POST">
-      <div class="form-group">
-        <label>Username</label>
-        <input type="text" name="username" placeholder="Enter your username" required autofocus style="max-width:100%;">
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" name="password" placeholder="Enter your password" required style="max-width:100%;">
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;">
-        <i class="fa-solid fa-right-to-bracket"></i> Sign In
-      </button>
-    </form>
-    <hr class="auth-divider">
-    <p style="text-align:center;font-size:13px;color:var(--text-muted);">
-      New customer? <a href="/register">Create an account</a>
-    </p>
-    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:8px;">
-      <a href="/">← Back to Home</a>
-    </p>
-  </div>
+
 </div>
-</body></html>
+{% endblock %}

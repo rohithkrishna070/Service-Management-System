@@ -1,35 +1,91 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pricing – Weights and Measures</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body>
-<div class="layout">
-  <div class="sidebar">
-    <div class="sidebar-brand">
-      <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-      <div><div class="brand-name">Weights and Measures</div><div class="brand-sub">Enterprise</div></div>
+{% extends "base.html" %}
+
+{% block title %}
+Pricing
+{% endblock %}
+
+{% block content %}
+
+<h1 class="section-title">
+    Common Repair Costs
+</h1>
+
+<p
+    style="
+    color:var(--text-muted);
+    max-width:650px;
+    margin-bottom:28px;
+    "
+>
+    Our service pricing may vary depending on the machine,
+    problem, parts required, and work involved.
+</p>
+
+
+{% if pricing_items %}
+
+<div class="services-grid">
+
+    {% for item in pricing_items %}
+
+    <div class="service-box">
+
+        <h3>
+            {{ item.title }}
+        </h3>
+
+
+        {% if item.description %}
+
+        <p>
+
+            {{ item.description }}
+
+        </p>
+
+        {% endif %}
+
+
+        {% if item.price is not none %}
+
+        <p
+            style="
+            color:var(--primary);
+            font-size:20px;
+            font-weight:700;
+            margin-top:12px;
+            "
+        >
+
+            ₹{{ item.price }}
+
+        </p>
+
+        {% endif %}
+
     </div>
-    <nav>
-      <a href="/"><i class="fa-solid fa-house"></i> Home</a>
-      <a href="/about"><i class="fa-solid fa-circle-info"></i> About Us</a>
-      <a href="/products"><i class="fa-solid fa-box"></i> Products</a>
-      <a href="/pricing" class="active"><i class="fa-solid fa-tag"></i> Pricing</a>
-      <a href="/contact"><i class="fa-solid fa-phone"></i> Contact</a>
-      <a href="/login"><i class="fa-solid fa-user"></i> Customer Login</a>
-      <a href="/login2"><i class="fa-solid fa-lock"></i> Admin Login</a>
-    </nav>
-  </div>
-  <div class="content">
-    <h1 class="section-title">Common Repair Costs</h1>
-    <div class="services-grid">
-      <div class="service-box"><h3>Calibration</h3><p style="color:var(--neon);font-size:20px;font-weight:700;margin-top:8px;">₹1,000</p></div>
-      <div class="service-box"><h3>Load Cell Replacement</h3><p style="color:var(--neon);font-size:20px;font-weight:700;margin-top:8px;">₹4,000</p></div>
-      <div class="service-box"><h3>Display Repair</h3><p style="color:var(--neon);font-size:20px;font-weight:700;margin-top:8px;">₹1,500</p></div>
-    </div>
-  </div>
+
+    {% endfor %}
+
 </div>
-</body></html>
+
+
+{% else %}
+
+<div class="card">
+
+    <div class="card-body">
+
+        <p style="color:var(--text-muted);">
+
+            Pricing information is currently not available.
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

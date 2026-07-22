@@ -1,46 +1,234 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact – Weights and Measures</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body>
-<div class="layout">
-  <div class="sidebar">
-    <div class="sidebar-brand">
-      <div class="brand-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-      <div><div class="brand-name">Weights and Measures</div><div class="brand-sub">Enterprise</div></div>
+{% extends "base.html" %}
+
+{% block title %}
+Contact
+{% endblock %}
+
+{% block content %}
+
+<h1 class="section-title">
+    Contact Us
+</h1>
+
+<div class="card" style="max-width:600px;">
+
+    <div
+        class="card-body"
+        style="
+        font-size:14px;
+        display:flex;
+        flex-direction:column;
+        gap:18px;
+        "
+    >
+
+        {% if settings.phone %}
+
+        <div style="display:flex;align-items:center;gap:12px;">
+
+            <div
+                style="
+                width:38px;
+                height:38px;
+                background:#eff6ff;
+                border-radius:9px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:var(--primary);
+                "
+            >
+
+                <i class="fa-solid fa-phone"></i>
+
+            </div>
+
+            <div>
+
+                <div
+                    style="
+                    color:var(--text-muted);
+                    font-size:11px;
+                    "
+                >
+                    PHONE
+                </div>
+
+                <div>
+                    {{ settings.phone }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if settings.email %}
+
+        <div style="display:flex;align-items:center;gap:12px;">
+
+            <div
+                style="
+                width:38px;
+                height:38px;
+                background:#eff6ff;
+                border-radius:9px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:var(--primary);
+                "
+            >
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </div>
+
+            <div>
+
+                <div
+                    style="
+                    color:var(--text-muted);
+                    font-size:11px;
+                    "
+                >
+                    EMAIL
+                </div>
+
+                <div>
+                    {{ settings.email }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if settings.office_address %}
+
+        <div style="display:flex;align-items:center;gap:12px;">
+
+            <div
+                style="
+                width:38px;
+                height:38px;
+                background:#eff6ff;
+                border-radius:9px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:var(--primary);
+                "
+            >
+
+                <i class="fa-solid fa-location-dot"></i>
+
+            </div>
+
+            <div>
+
+                <div
+                    style="
+                    color:var(--text-muted);
+                    font-size:11px;
+                    "
+                >
+                    ADDRESS
+                </div>
+
+                <div>
+                    {{ settings.office_address }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if settings.working_hours %}
+
+        <div style="display:flex;align-items:center;gap:12px;">
+
+            <div
+                style="
+                width:38px;
+                height:38px;
+                background:#eff6ff;
+                border-radius:9px;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:var(--primary);
+                "
+            >
+
+                <i class="fa-solid fa-clock"></i>
+
+            </div>
+
+            <div>
+
+                <div
+                    style="
+                    color:var(--text-muted);
+                    font-size:11px;
+                    "
+                >
+                    WORKING HOURS
+                </div>
+
+                <div>
+                    {{ settings.working_hours }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if settings.google_map %}
+
+        <div style="margin-top:10px;">
+
+            <h3>
+                Find Us
+            </h3>
+
+            <div style="margin-top:12px;">
+
+                {{ settings.google_map | safe }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if not settings.phone
+              and not settings.email
+              and not settings.office_address
+              and not settings.working_hours
+        %}
+
+        <p style="color:var(--text-muted);">
+
+            Contact information is currently not available.
+
+        </p>
+
+        {% endif %}
+
     </div>
-    <nav>
-      <a href="/"><i class="fa-solid fa-house"></i> Home</a>
-      <a href="/about"><i class="fa-solid fa-circle-info"></i> About Us</a>
-      <a href="/products"><i class="fa-solid fa-box"></i> Products</a>
-      <a href="/pricing"><i class="fa-solid fa-tag"></i> Pricing</a>
-      <a href="/contact" class="active"><i class="fa-solid fa-phone"></i> Contact</a>
-      <a href="/login"><i class="fa-solid fa-user"></i> Customer Login</a>
-      <a href="/login2"><i class="fa-solid fa-lock"></i> Admin Login</a>
-    </nav>
-  </div>
-  <div class="content">
-    <h1 class="section-title">Contact Us</h1>
-    <div class="card" style="max-width:480px;">
-      <div class="card-body" style="font-size:14px;display:flex;flex-direction:column;gap:16px;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:38px;height:38px;background:var(--neon-dim);border:1px solid var(--neon);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--neon);"><i class="fa-solid fa-phone"></i></div>
-          <div><div style="color:var(--text-muted);font-size:11px;">PHONE</div><div>9876543210</div></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:38px;height:38px;background:var(--neon-dim);border:1px solid var(--neon);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--neon);"><i class="fa-solid fa-envelope"></i></div>
-          <div><div style="color:var(--text-muted);font-size:11px;">EMAIL</div><div>weighcare@gmail.com</div></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:38px;height:38px;background:var(--neon-dim);border:1px solid var(--neon);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--neon);"><i class="fa-solid fa-location-dot"></i></div>
-          <div><div style="color:var(--text-muted);font-size:11px;">ADDRESS</div><div>Your Office Address Here</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+
 </div>
-</body></html>
+
+{% endblock %}
