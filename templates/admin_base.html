@@ -3,157 +3,270 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>
-    {% block title %}
-    Admin Panel
+    <title>
+        {% block title %}
+        Admin Panel
+        {% endblock %}
+    </title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/tailwind.css') }}">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    {% block extra_css %}
     {% endblock %}
-</title>
-
-<link rel="preconnect"
-      href="https://fonts.googleapis.com">
-
-<link rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet">
-
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/variables.css') }}">
-
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}">
-
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/admin.css') }}">
-
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/responsive.css') }}">
-
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-{% block extra_css %}
-{% endblock %}
 
 </head>
 
-<body>
 
-<div class="admin-layout">
+<body class="bg-slate-50 text-slate-800">
 
-    <!-- Sidebar -->
 
-    <aside class="admin-sidebar">
+<div class="flex min-h-screen">
 
-        <div class="brand">
 
-            <div class="brand-icon">
-                <i class="fa-solid fa-scale-balanced"></i>
-            </div>
+    <!-- ================= SIDEBAR ================= -->
 
-            <div>
+    <aside class="hidden w-64 shrink-0 flex-col bg-white shadow-sm lg:flex">
 
-                <div class="brand-name">
-                    Weights & Measures
+
+        <!-- BRAND -->
+
+        <div class="border-b border-slate-200 px-6 py-5">
+
+            <div class="flex items-center gap-3">
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-600 text-white">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
                 </div>
 
-                <div class="brand-sub">
-                    Admin Panel
+                <div>
+
+                    <div class="font-bold text-green-700">
+
+                        WeighCare
+
+                    </div>
+
+                    <div class="text-xs text-slate-500">
+
+                        Admin Panel
+
+                    </div>
+
                 </div>
 
             </div>
 
         </div>
 
-        <nav>
+
+        <!-- NAVIGATION -->
+
+        <nav class="flex-1 space-y-1 px-4 py-6">
+
 
             <a href="{{ url_for('admin_dashboard') }}"
-               class="{% if request.endpoint=='admin_dashboard' %}active{% endif %}">
 
-                <i class="fa-solid fa-table-columns"></i>
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium
+
+               {% if request.endpoint == 'admin_dashboard' %}
+
+                   bg-green-50 text-green-700
+
+               {% else %}
+
+                   text-slate-600 hover:bg-slate-50 hover:text-green-600
+
+               {% endif %}">
+
+                <i class="fa-solid fa-table-columns w-5"></i>
 
                 Dashboard
 
             </a>
 
-            <a href="{{ url_for('admin_requests') }}"
-               class="{% if request.endpoint=='admin_requests' %}active{% endif %}">
 
-                <i class="fa-solid fa-screwdriver-wrench"></i>
+            <a href="{{ url_for('admin_requests') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium
+
+               {% if request.endpoint == 'admin_requests' %}
+
+                   bg-green-50 text-green-700
+
+               {% else %}
+
+                   text-slate-600 hover:bg-slate-50 hover:text-green-600
+
+               {% endif %}">
+
+                <i class="fa-solid fa-screwdriver-wrench w-5"></i>
 
                 Repair Requests
 
             </a>
 
-            <a href="{{ url_for('admin_workers') }}"
-               class="{% if request.endpoint=='admin_workers' or request.endpoint=='add_worker' %}active{% endif %}">
 
-                <i class="fa-solid fa-users"></i>
+            <a href="{{ url_for('admin_workers') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium
+
+               {% if request.endpoint == 'admin_workers' or request.endpoint == 'add_worker' %}
+
+                   bg-green-50 text-green-700
+
+               {% else %}
+
+                   text-slate-600 hover:bg-slate-50 hover:text-green-600
+
+               {% endif %}">
+
+                <i class="fa-solid fa-users w-5"></i>
 
                 Workers
 
             </a>
 
-            <a href="{{ url_for('admin_stamping') }}"
-               class="{% if 'stamping' in request.endpoint %}active{% endif %}">
 
-                <i class="fa-solid fa-stamp"></i>
+            <a href="{{ url_for('admin_stamping') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium
+
+               {% if 'stamping' in request.endpoint %}
+
+                   bg-green-50 text-green-700
+
+               {% else %}
+
+                   text-slate-600 hover:bg-slate-50 hover:text-green-600
+
+               {% endif %}">
+
+                <i class="fa-solid fa-stamp w-5"></i>
 
                 Annual Stamping
 
             </a>
 
-            <a href="{{ url_for('admin_customers') }}"
-               class="{% if 'customer' in request.endpoint %}active{% endif %}">
 
-                <i class="fa-solid fa-user-group"></i>
+            <a href="{{ url_for('admin_customers') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium
+
+               {% if 'customer' in request.endpoint %}
+
+                   bg-green-50 text-green-700
+
+               {% else %}
+
+                   text-slate-600 hover:bg-slate-50 hover:text-green-600
+
+               {% endif %}">
+
+                <i class="fa-solid fa-user-group w-5"></i>
 
                 Customers
 
             </a>
 
+
             <a href="{{ url_for('website_settings') }}"
-   class="{% if request.endpoint=='website_settings' %}active{% endif %}">
 
-    <i class="fa-solid fa-globe"></i>
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium
 
-    Website Settings
+               {% if request.endpoint == 'website_settings' %}
 
-</a>
+                   bg-green-50 text-green-700
 
-<a href="{{ url_for('admin_products') }}"
-   class="{% if 'product' in request.endpoint %}active{% endif %}">
+               {% else %}
 
-    <i class="fa-solid fa-box"></i>
+                   text-slate-600 hover:bg-slate-50 hover:text-green-600
 
-    Products
+               {% endif %}">
 
-</a>
+                <i class="fa-solid fa-globe w-5"></i>
 
-<a href="{{ url_for('admin_services') }}">
-    <i class="fa-solid fa-screwdriver-wrench"></i>
-    Services
-</a>
+                Website Settings
 
-<a href="{{ url_for('admin_pricing') }}">
-    <i class="fa-solid fa-tags"></i>
-    Pricing
-</a>
+            </a>
+
+
+            <a href="{{ url_for('admin_products') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium
+
+               {% if 'product' in request.endpoint %}
+
+                   bg-green-50 text-green-700
+
+               {% else %}
+
+                   text-slate-600 hover:bg-slate-50 hover:text-green-600
+
+               {% endif %}">
+
+                <i class="fa-solid fa-box w-5"></i>
+
+                Products
+
+            </a>
+
+
+            <a href="{{ url_for('admin_services') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-green-600">
+
+                <i class="fa-solid fa-screwdriver-wrench w-5"></i>
+
+                Services
+
+            </a>
+
+
+            <a href="{{ url_for('admin_pricing') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-green-600">
+
+                <i class="fa-solid fa-tags w-5"></i>
+
+                Pricing
+
+            </a>
 
         </nav>
 
-        <div class="sidebar-footer">
+
+        <!-- LOGOUT -->
+
+        <div class="border-t border-slate-200 p-4">
 
             <a href="{{ url_for('logout') }}"
-               class="btn btn-outline btn-sm"
-               style="width:100%;justify-content:center;">
+
+               class="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 px-4 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50">
 
                 <i class="fa-solid fa-right-from-bracket"></i>
 
@@ -165,63 +278,107 @@
 
     </aside>
 
-    <!-- Main -->
 
-    <main class="admin-main">
+    <!-- ================= MAIN AREA ================= -->
 
-        <div class="topbar">
+    <main class="flex min-w-0 flex-1 flex-col">
+
+
+        <!-- TOPBAR -->
+
+        <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-5">
+
 
             <div>
 
-                <div class="page-title">
+                <h1 class="text-xl font-bold text-slate-900">
 
                     {% block page_title %}
+
                     Dashboard
+
                     {% endblock %}
 
-                </div>
+                </h1>
 
-                <div class="page-sub">
+
+                <p class="mt-1 text-sm text-slate-500">
 
                     {% block page_subtitle %}
+
                     Welcome {{ session.username }}
+
                     {% endblock %}
 
-                </div>
+                </p>
 
             </div>
 
-            {% block topbar_actions %}
-            {% endblock %}
 
-        </div>
+            <div>
 
-        <div class="admin-content">
+                {% block topbar_actions %}
+
+                {% endblock %}
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        <div class="px-6 pt-5">
 
             {% with messages = get_flashed_messages(with_categories=true) %}
 
-            {% if messages %}
+                {% if messages %}
 
-            <div class="flash-wrap">
+                    {% for cat, msg in messages %}
 
-                {% for cat,msg in messages %}
+                        <div class="mb-3 rounded-lg border px-4 py-3 text-sm
 
-                <div class="flash {{ cat }}">
-                    {{ msg }}
-                </div>
+                            {% if cat == 'success' %}
 
-                {% endfor %}
+                                border-green-200 bg-green-50 text-green-700
 
-            </div>
+                            {% elif cat == 'danger' or cat == 'error' %}
 
-            {% endif %}
+                                border-red-200 bg-red-50 text-red-700
+
+                            {% elif cat == 'warning' %}
+
+                                border-yellow-200 bg-yellow-50 text-yellow-700
+
+                            {% else %}
+
+                                border-blue-200 bg-blue-50 text-blue-700
+
+                            {% endif %}">
+
+                            {{ msg }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
 
             {% endwith %}
 
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="flex-1 px-6 py-6">
+
             {% block content %}
+
             {% endblock %}
 
-        </div>
+        </section>
+
 
     </main>
 
@@ -229,6 +386,7 @@
 
 
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
 <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
 
 

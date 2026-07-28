@@ -3,43 +3,90 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>{% block title %}{% endblock %}</title>
+    <title>
+        {% block title %}
+        WeighCare
+        {% endblock %}
+    </title>
 
-<link rel="preconnect"
-      href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-<link rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin>
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/variables.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/tailwind.css') }}">
 
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}">
-
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/responsive.css') }}">
-
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 </head>
 
-<body>
 
-{% block content %}
-{% endblock %}
+<body class="min-h-screen bg-green-50">
 
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- TOP BRAND -->
+
+    <header class="border-b border-green-100 bg-white">
+
+        <div class="mx-auto flex max-w-7xl items-center px-6 py-4">
+
+            <a href="{{ url_for('home') }}"
+               class="flex items-center gap-3">
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-600 text-white">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                </div>
+
+                <div>
+
+                    <div class="font-bold text-green-700">
+
+                        WeighCare
+
+                    </div>
+
+                    <div class="text-xs text-slate-500">
+
+                        Service & Repair Management
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- AUTH CONTENT -->
+
+    <main class="flex min-h-[calc(100vh-73px)] items-center justify-center px-4 py-10">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 </body>
+
 </html>

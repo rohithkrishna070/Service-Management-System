@@ -6,146 +6,409 @@ Request Service
 
 {% block content %}
 
-<div class="page-header">
+<div class="bg-slate-50">
 
-    <h1 class="section-title">
-        Submit Service Request
-    </h1>
+    <!-- PAGE HEADER -->
 
-</div>
+    <section class="border-b border-slate-200 bg-white">
 
-<div class="card" style="max-width:700px;">
+        <div class="mx-auto max-w-7xl px-6 py-10">
 
-    <div class="card-header">
-        Fill in your machine details
-    </div>
+            <p class="font-semibold text-green-600">
+                SERVICE REQUEST
+            </p>
 
-    <div class="card-body">
+            <h1 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+                Submit a Service Request
+            </h1>
 
-        <form
-            id="requestForm"
-            method="POST"
-            action="/request"
-            enctype="multipart/form-data">
+            <p class="mt-3 max-w-2xl text-slate-600">
+                Tell us about your weighing machine and the service you need.
+                Our team will review your request and get back to you.
+            </p>
 
-            <div class="form-group">
+        </div>
 
-                <label>Full Name</label>
+    </section>
 
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Your full name"
-                    required>
+
+    <!-- MAIN CONTENT -->
+
+    <section class="mx-auto max-w-7xl px-6 py-10">
+
+        <div class="grid gap-8 lg:grid-cols-3">
+
+
+            <!-- FORM -->
+
+            <div class="lg:col-span-2">
+
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+
+                    <div class="mb-8 border-b border-slate-200 pb-6">
+
+                        <h2 class="text-xl font-bold text-slate-900">
+                            Machine Details
+                        </h2>
+
+                        <p class="mt-2 text-sm text-slate-500">
+                            Please provide accurate information so we can understand your service requirement.
+                        </p>
+
+                    </div>
+
+
+                    <form
+                        id="requestForm"
+                        method="POST"
+                        action="/request"
+                        enctype="multipart/form-data"
+                        class="space-y-6">
+
+
+                        <!-- CUSTOMER INFORMATION -->
+
+                        <div>
+
+                            <h3 class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-green-700">
+
+                                <i class="fa-solid fa-user"></i>
+
+                                Customer Information
+
+                            </h3>
+
+
+                            <div class="grid gap-5 sm:grid-cols-2">
+
+
+                                <!-- NAME -->
+
+                                <div>
+
+                                    <label
+                                        for="name"
+                                        class="mb-2 block text-sm font-semibold text-slate-700">
+
+                                        Full Name
+
+                                    </label>
+
+                                    <input
+                                        id="name"
+                                        type="text"
+                                        name="name"
+                                        placeholder="Your full name"
+                                        required
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-green-500 focus:ring-2 focus:ring-green-100">
+
+                                </div>
+
+
+                                <!-- PHONE -->
+
+                                <div>
+
+                                    <label
+                                        for="phone"
+                                        class="mb-2 block text-sm font-semibold text-slate-700">
+
+                                        Phone Number
+
+                                    </label>
+
+                                    <input
+                                        id="phone"
+                                        type="tel"
+                                        name="phone"
+                                        placeholder="9876543210"
+                                        required
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-green-500 focus:ring-2 focus:ring-green-100">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ADDRESS -->
+
+                        <div>
+
+                            <label
+                                for="address"
+                                class="mb-2 block text-sm font-semibold text-slate-700">
+
+                                Service Address
+
+                            </label>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="4"
+                                placeholder="Enter the location where the machine is installed"
+                                required
+                                class="w-full resize-y rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-green-500 focus:ring-2 focus:ring-green-100"></textarea>
+
+                        </div>
+
+
+                        <!-- MACHINE INFORMATION -->
+
+                        <div class="border-t border-slate-200 pt-6">
+
+                            <h3 class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-green-700">
+
+                                <i class="fa-solid fa-scale-balanced"></i>
+
+                                Machine Information
+
+                            </h3>
+
+
+                            <div class="grid gap-5 sm:grid-cols-2">
+
+
+                                <!-- MACHINE TYPE -->
+
+                                <div>
+
+                                    <label
+                                        for="machine_type"
+                                        class="mb-2 block text-sm font-semibold text-slate-700">
+
+                                        Machine Type
+
+                                    </label>
+
+                                    <select
+                                        id="machine_type"
+                                        name="machine_type"
+                                        required
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
+
+                                        <option value="">
+                                            Select Machine
+                                        </option>
+
+                                        <option>Weighbridge</option>
+                                        <option>Truck Weighbridge</option>
+                                        <option>Platform Scale</option>
+                                        <option>Bench Scale</option>
+                                        <option>Floor Scale</option>
+                                        <option>Hanging Scale</option>
+                                        <option>Load Cell</option>
+                                        <option>Digital Weighing Machine</option>
+                                        <option>Other</option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- DATE -->
+
+                                <div>
+
+                                    <label
+                                        for="preferred_date"
+                                        class="mb-2 block text-sm font-semibold text-slate-700">
+
+                                        Preferred Service Date
+
+                                    </label>
+
+                                    <input
+                                        id="preferred_date"
+                                        type="date"
+                                        name="preferred_date"
+                                        required
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PROBLEM -->
+
+                        <div>
+
+                            <label
+                                for="problem"
+                                class="mb-2 block text-sm font-semibold text-slate-700">
+
+                                Problem Description
+
+                            </label>
+
+                            <textarea
+                                id="problem"
+                                name="problem"
+                                rows="5"
+                                placeholder="Describe the problem with your weighing machine..."
+                                required
+                                class="w-full resize-y rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-green-500 focus:ring-2 focus:ring-green-100"></textarea>
+
+                        </div>
+
+
+                        <!-- FILE UPLOAD -->
+
+                        <div>
+
+                            <label
+                                for="customer_files"
+                                class="mb-2 block text-sm font-semibold text-slate-700">
+
+                                Upload Photos / Documents
+
+                                <span class="font-normal text-slate-400">
+                                    (Optional)
+                                </span>
+
+                            </label>
+
+                            <input
+                                id="customer_files"
+                                type="file"
+                                name="customer_files"
+                                multiple
+                                accept="image/*,.pdf,.doc,.docx"
+                                class="block w-full cursor-pointer rounded-lg border border-slate-300 bg-white text-sm text-slate-600 file:mr-4 file:border-0 file:bg-green-50 file:px-4 file:py-3 file:font-semibold file:text-green-700 hover:file:bg-green-100">
+
+                            <p class="mt-2 text-xs text-slate-500">
+                                You may upload multiple photos or documents related to the machine.
+                            </p>
+
+                        </div>
+
+
+                        <!-- SUBMIT -->
+
+                        <div class="border-t border-slate-200 pt-6">
+
+                            <button
+                                type="submit"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-green-700 hover:shadow-md sm:w-auto">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+
+                                Submit Request
+
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
 
             </div>
 
-            <div class="form-group">
 
-                <label>Phone Number</label>
+            <!-- INFORMATION PANEL -->
 
-                <input
-                    type="tel"
-                    name="phone"
-                    placeholder="9876543210"
-                    required>
+            <aside>
 
-            </div>
+                <div class="sticky top-24 rounded-2xl bg-green-700 p-6 text-white shadow-sm">
 
-            <div class="form-group">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15">
 
-                <label>Address</label>
+                        <i class="fa-solid fa-headset text-xl"></i>
 
-                <textarea
-                    name="address"
-                    required></textarea>
+                    </div>
 
-            </div>
 
-            <div class="form-group">
+                    <h2 class="mt-6 text-xl font-bold">
+                        Need Service?
+                    </h2>
 
-                <label>Machine Type</label>
 
-                <select
-                    name="machine_type"
-                    required>
+                    <p class="mt-3 leading-7 text-green-50">
+                        Submit your machine details and our service team will review your request.
+                    </p>
 
-                    <option value="">Select Machine</option>
 
-                    <option>Weighbridge</option>
-                    <option>Truck Weighbridge</option>
-                    <option>Platform Scale</option>
-                    <option>Bench Scale</option>
-                    <option>Floor Scale</option>
-                    <option>Hanging Scale</option>
-                    <option>Load Cell</option>
-                    <option>Digital Weighing Machine</option>
-                    <option>Other</option>
+                    <div class="mt-8 space-y-5">
 
-                </select>
 
-            </div>
+                        <div class="flex gap-3">
 
-            <div class="form-group">
+                            <i class="fa-solid fa-circle-check mt-1 text-green-200"></i>
 
-                <label>Problem Description</label>
+                            <div>
 
-                <textarea
-                    name="problem"
-                    required></textarea>
+                                <p class="font-semibold">
+                                    Expert Service
+                                </p>
 
-            </div>
+                                <p class="mt-1 text-sm text-green-100">
+                                    Our team handles different types of weighing equipment.
+                                </p>
 
-            <div class="form-group">
+                            </div>
 
-                <label>Preferred Service Date</label>
+                        </div>
 
-                <input
-                    type="date"
-                    name="preferred_date"
-                    required>
 
-            </div>
+                        <div class="flex gap-3">
 
-            <div class="form-group">
+                            <i class="fa-solid fa-circle-check mt-1 text-green-200"></i>
 
-                <label>
-                    Upload Photos / Documents (Optional)
-                </label>
+                            <div>
 
-                <input
-                    type="file"
-                    name="customer_files"
-                    multiple
-                    accept="image/*,.pdf,.doc,.docx">
+                                <p class="font-semibold">
+                                    Request Tracking
+                                </p>
 
-                <small>
-                    You may upload multiple files.
-                </small>
+                                <p class="mt-1 text-sm text-green-100">
+                                    You can track the progress of your service request.
+                                </p>
 
-            </div>
+                            </div>
 
-            <div style="display:flex;gap:15px;">
+                        </div>
 
-                <button
-                    type="submit"
-                    class="btn btn-primary">
 
-                    <i class="fa-solid fa-paper-plane"></i>
+                        <div class="flex gap-3">
 
-                    Submit Request
+                            <i class="fa-solid fa-circle-check mt-1 text-green-200"></i>
 
-                </button>
+                            <div>
 
-            </div>
+                                <p class="font-semibold">
+                                    Reliable Support
+                                </p>
 
-        </form>
+                                <p class="mt-1 text-sm text-green-100">
+                                    We help keep your weighing equipment working accurately.
+                                </p>
 
-    </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+        </div>
+
+    </section>
 
 </div>
 
 {% endblock %}
+
 
 {% block extra_js %}
 

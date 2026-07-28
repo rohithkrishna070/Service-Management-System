@@ -74,6 +74,16 @@ os.makedirs(app.config['HERO_UPLOAD_FOLDER'], exist_ok=True)
 
 app.secret_key = os.getenv("SECRET_KEY")
 
+
+@app.before_request
+def protect_admin_paths():
+    """Send unauthenticated visits to administrative URLs to the private login."""
+    if (
+        request.path.startswith('/admin')
+        and session.get('role') != 'admin'
+    ):
+        return redirect('/weighcare-admin')
+
 @app.after_request
 def add_no_cache_headers(response):
     response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
@@ -501,7 +511,7 @@ def login():
 
     return render_template('login.html')
 
-@app.route('/login2', methods=['GET', 'POST'])
+@app.route('/weighcare-admin', methods=['GET', 'POST'])
 def login2():
     if request.method == 'POST':
         username = request.form['username']
@@ -525,6 +535,12 @@ def login2():
         flash('Invalid admin credentials.', 'error')
 
     return render_template('login2.html')
+
+
+@app.route('/login2')
+def legacy_admin_login():
+    """Keep old bookmarked URLs from exposing the admin login publicly."""
+    return redirect('/weighcare-admin')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -3490,4 +3506,4 @@ def internal_server_error(e):
     return render_template('500.html'), 500
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000,debug=True) 
+    app.run(    debug=True) 

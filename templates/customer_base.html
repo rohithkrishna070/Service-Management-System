@@ -3,133 +3,272 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>{% block title %}{% endblock %}</title>
+    <title>
+        {% block title %}
+        Customer Portal
+        {% endblock %}
+    </title>
 
-<link rel="preconnect"
-      href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-<link rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin>
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/variables.css') }}">
+    <!-- Tailwind CSS -->
 
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/tailwind.css') }}">
 
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/responsive.css') }}">
+    <!-- Font Awesome -->
 
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    {% block extra_css %}
+    {% endblock %}
 
 </head>
 
-<body>
 
-<div class="layout">
+<body class="bg-slate-50 text-slate-800">
 
-<div class="sidebar">
 
-<div class="sidebar-brand">
+<div class="flex min-h-screen">
 
-<div class="brand-icon">
-<i class="fa-solid fa-scale-balanced"></i>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
+
+
+        <!-- BRAND -->
+
+        <div class="border-b border-slate-200 px-6 py-5">
+
+            <a href="{{ url_for('home') }}"
+               class="flex items-center gap-3">
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-600 text-white">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                </div>
+
+                <div>
+
+                    <div class="font-bold text-green-700">
+
+                        WeighCare
+
+                    </div>
+
+                    <div class="text-xs text-slate-500">
+
+                        Customer Portal
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="flex-1 space-y-1 px-4 py-6">
+
+
+            <!-- NEW REQUEST -->
+
+            <a href="/request"
+
+               class="flex items-center gap-3 rounded-lg bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700">
+
+                <i class="fa-solid fa-plus-circle w-5"></i>
+
+                New Request
+
+            </a>
+
+
+            <!-- MY REQUESTS -->
+
+            <a href="/my_requests"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-green-50 hover:text-green-700">
+
+                <i class="fa-solid fa-list w-5"></i>
+
+                My Requests
+
+            </a>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <a href="{{ url_for('notifications') }}"
+
+               class="flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-green-50 hover:text-green-700">
+
+                <span class="flex items-center gap-3">
+
+                    <i class="fa-solid fa-bell w-5"></i>
+
+                    Notifications
+
+                </span>
+
+
+                {% if unread_notifications > 0 %}
+
+                <span class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-600">
+
+                    {{ unread_notifications }}
+
+                </span>
+
+                {% endif %}
+
+            </a>
+
+
+            <!-- ANNUAL STAMPING -->
+
+            <a href="{{ url_for('my_stamping') }}"
+
+               class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-green-50 hover:text-green-700">
+
+                <i class="fa-solid fa-calendar w-5"></i>
+
+                Annual Stamping
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="border-t border-slate-200 p-4">
+
+            <a href="/logout"
+
+               class="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 px-4 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="flex min-w-0 flex-1 flex-col">
+
+
+        <!-- MOBILE TOPBAR -->
+
+        <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 lg:hidden">
+
+            <a href="{{ url_for('home') }}"
+               class="flex items-center gap-3">
+
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-green-600 text-white">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                </div>
+
+                <span class="font-bold text-green-700">
+                    WeighCare
+                </span>
+
+            </a>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        <div class="px-6 pt-5">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for cat, msg in messages %}
+
+                        <div class="mb-3 rounded-lg border px-4 py-3 text-sm
+
+                            {% if cat == 'success' %}
+
+                                border-green-200 bg-green-50 text-green-700
+
+                            {% elif cat == 'danger' or cat == 'error' %}
+
+                                border-red-200 bg-red-50 text-red-700
+
+                            {% elif cat == 'warning' %}
+
+                                border-yellow-200 bg-yellow-50 text-yellow-700
+
+                            {% else %}
+
+                                border-blue-200 bg-blue-50 text-blue-700
+
+                            {% endif %}">
+
+                            {{ msg }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="flex-1">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </section>
+
+
+    </main>
+
 </div>
 
-<div>
-
-<div class="brand-name">
-Weights and Measures
-</div>
-
-<div class="brand-sub">
-Customer Portal
-</div>
-
-</div>
-
-</div>
-
-<nav>
-
-<a href="/request">
-<i class="fa-solid fa-plus-circle"></i>
-New Request
-</a>
-
-<a href="/my_requests">
-<i class="fa-solid fa-list"></i>
-My Requests
-</a>
-
-<a href="{{ url_for('notifications') }}">
-
-    <i class="fa-solid fa-bell"></i>
-
-    Notifications
-
-    {% if unread_notifications > 0 %}
-
-        <span class="badge badge-danger">
-
-            {{ unread_notifications }}
-
-        </span>
-
-    {% endif %}
-
-</a>
-
-<a href="{{ url_for('my_stamping') }}">
-<i class="fa-solid fa-calendar"></i>
-Annual Stamping
-</a>
-
-<a href="/logout">
-<i class="fa-solid fa-right-from-bracket"></i>
-Logout
-</a>
-
-</nav>
-
-</div>
-
-<div class="content">
-
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-
-<div class="flash-wrap">
-
-{% for cat,msg in messages %}
-<div class="flash {{ cat }}">
-{{ msg }}
-</div>
-{% endfor %}
-
-</div>
-
-{% endif %}
-{% endwith %}
-
-{% block content %}
-{% endblock %}
-
-</div>
-
-</div>
 
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+{% block extra_js %}
+{% endblock %}
 
 </body>
 

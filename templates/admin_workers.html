@@ -4,121 +4,134 @@
 Workers
 {% endblock %}
 
+{% block page_title %}
+Workers
+{% endblock %}
+
+{% block page_subtitle %}
+Manage your service technicians
+{% endblock %}
+
+{% block topbar_actions %}
+
+<a href="{{ url_for('add_worker') }}"
+   class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700">
+
+    <i class="fa-solid fa-plus"></i>
+
+    Add Worker
+
+</a>
+
+{% endblock %}
+
 {% block content %}
 
-<div class="page-header">
+<div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
 
-    <div>
+    <!-- HEADER -->
 
-        <h1 class="section-title">
-            Workers
-        </h1>
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
 
-        <p class="section-subtitle">
-            Manage your service technicians
-        </p>
+        <div>
 
-    </div>
+            <h2 class="text-xl font-bold text-slate-900">
+                Service Technicians
+            </h2>
 
-    <a href="{{ url_for('add_worker') }}"
-       class="btn btn-primary btn-sm">
-
-        <i class="fa-solid fa-plus"></i>
-
-        Add Worker
-
-    </a>
-
-</div>
-
-
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-
-        <div class="flash-wrap">
-
-            {% for cat, msg in messages %}
-
-                <div class="flash {{ cat }}">
-                    {{ msg }}
-                </div>
-
-            {% endfor %}
+            <p class="mt-1 text-sm text-slate-500">
+                {{ workers|length }} Worker(s) Registered
+            </p>
 
         </div>
 
-    {% endif %}
-{% endwith %}
-
-
-<div class="card">
-
-    <div class="card-header">
-
-        {{ workers|length }} Technician(s)
-
     </div>
 
-    <div class="table-wrap">
+    <!-- TABLE -->
 
-        <table>
+    <div class="overflow-x-auto">
 
-            <thead>
+        <table class="min-w-full divide-y divide-slate-200">
+
+            <thead class="bg-slate-50">
 
                 <tr>
 
-                    <th>#</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        #
+                    </th>
 
-                    <th>Name</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Technician
+                    </th>
 
-                    <th>Phone</th>
+                    <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Phone
+                    </th>
 
-                    <th>Action</th>
+                    <th class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Action
+                    </th>
 
                 </tr>
 
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-slate-100 bg-white">
 
                 {% for w in workers %}
 
-                <tr>
+                <tr class="hover:bg-slate-50">
 
-                    <td class="text-muted">
+                    <td class="px-6 py-5 font-medium text-slate-500">
 
                         {{ loop.index }}
 
                     </td>
 
-                    <td>
+                    <td class="px-6 py-5">
 
-                        <div class="worker-info">
+                        <div class="flex items-center gap-3">
 
+                            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-green-100 text-green-700">
 
+                                <i class="fa-solid fa-user-hard-hat"></i>
 
-                            <span>
+                            </div>
 
-                                {{ w.name }}
+                            <div>
 
-                            </span>
+                                <div class="font-semibold text-slate-900">
+
+                                    {{ w.name }}
+
+                                </div>
+
+                                <div class="text-sm text-slate-500">
+
+                                    Service Technician
+
+                                </div>
+
+                            </div>
 
                         </div>
 
                     </td>
 
-                    <td class="text-muted">
+                    <td class="px-6 py-5 text-slate-600">
 
                         {{ w.phone }}
 
                     </td>
 
-                    <td>
+                    <td class="px-6 py-5 text-right">
 
-                        <a href="{{ url_for('delete_worker',
-                                           worker_id=w.id) }}"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('Remove {{ w.name }}?')">
+                        <a href="{{ url_for('delete_worker', worker_id=w.id) }}"
+
+                           onclick="return confirm('Remove {{ w.name }}?')"
+
+                           class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-100">
 
                             <i class="fa-solid fa-trash"></i>
 
@@ -134,21 +147,37 @@ Workers
 
                 <tr>
 
-                    <td colspan="4">
+                    <td colspan="4" class="px-6 py-16">
 
-                        <div class="empty-state">
+                        <div class="text-center">
 
-                            <span class="icon">
+                            <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-slate-100">
 
-                                👷
+                                <i class="fa-solid fa-users text-3xl text-slate-400"></i>
 
-                            </span>
+                            </div>
 
-                            <p>
+                            <h3 class="mt-6 text-xl font-bold text-slate-800">
 
-                                No workers added yet.
+                                No Workers Added
+
+                            </h3>
+
+                            <p class="mt-2 text-slate-500">
+
+                                Start by adding your first technician.
 
                             </p>
+
+                            <a href="{{ url_for('add_worker') }}"
+
+                               class="mt-6 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700">
+
+                                <i class="fa-solid fa-plus"></i>
+
+                                Add Worker
+
+                            </a>
 
                         </div>
 

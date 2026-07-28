@@ -5,117 +5,222 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}Weights and Measures{% endblock %}</title>
+    <title>
+        {% block title %}
+        WeighCare
+        {% endblock %}
+    </title>
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link rel="preconnect"
           href="https://fonts.gstatic.com"
           crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
+    <!-- Tailwind CSS -->
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/variables.css') }}">
+          href="{{ url_for('static', filename='css/tailwind.css') }}">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/styles.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/responsive.css') }}">
-
+    <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    {% block extra_css %}
+    {% endblock %}
+
 </head>
 
-<body>
+<body class="bg-slate-50 text-slate-800">
 
-<div class="layout">
+    <!-- ================= NAVBAR ================= -->
 
-    <div class="sidebar">
+    <header class="site-header sticky top-0 z-50 border-b border-green-100 bg-white/95 backdrop-blur">
 
-        <div class="sidebar-brand">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
-            <div class="brand-icon">
-                <i class="fa-solid fa-scale-balanced"></i>
-            </div>
+            <!-- BRAND -->
 
-            <div>
+            <a href="{{ url_for('home') }}"
+               class="flex items-center gap-3">
 
-           <div class="brand-name">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm shadow-green-200">
 
-    {{ settings.company_name or 'Weights & Measures' }}
+                    <i class="fa-solid fa-scale-balanced"></i>
 
-</div>
+                </div>
 
-<p>
+                <div>
 
-    Service & Repair Management
+                    <div class="text-lg font-bold text-brand-700">
 
-</p>
+                        {{ settings.company_name or 'WeighCare' }}
+
+                    </div>
+
+                    <div class="text-xs text-slate-500">
+
+                        Service & Repair Management
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- DESKTOP NAVIGATION -->
+
+            <nav class="hidden items-center gap-7 md:flex">
+
+                <a href="{{ url_for('home') }}"
+                   class="text-sm font-medium text-slate-600 transition hover:text-green-600">
+
+                    Home
+
+                </a>
+
+                <a href="/about"
+                   class="text-sm font-medium text-slate-600 transition hover:text-green-600">
+
+                    About Us
+
+                </a>
+
+                <a href="/products"
+                   class="text-sm font-medium text-slate-600 transition hover:text-green-600">
+
+                    Products
+
+                </a>
+
+                <a href="/pricing"
+                   class="text-sm font-medium text-slate-600 transition hover:text-green-600">
+
+                    Pricing
+
+                </a>
+
+                <a href="/contact"
+                   class="text-sm font-medium text-slate-600 transition hover:text-green-600">
+
+                    Contact
+
+                </a>
+
+            </nav>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="flex items-center gap-3">
+
+                <a href="/login"
+                   class="hidden rounded-lg border border-brand-600 px-4 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 sm:block">
+
+                    Customer Login
+
+                </a>
+
             </div>
 
         </div>
 
-        <nav>
+    </header>
 
-            <a href="/"><i class="fa-solid fa-house"></i> Home</a>
 
-            <a href="/about"><i class="fa-solid fa-circle-info"></i> About Us</a>
+    <!-- ================= FLASH MESSAGES ================= -->
 
-            <a href="/products"><i class="fa-solid fa-box"></i> Products</a>
-
-            <a href="/pricing"><i class="fa-solid fa-tag"></i> Pricing</a>
-
-            <a href="/contact"><i class="fa-solid fa-phone"></i> Contact</a>
-
-            <a href="/login"><i class="fa-solid fa-user"></i> Customer Login</a>
-
-            <a href="/login2"><i class="fa-solid fa-lock"></i> Admin Login</a>
-
-        </nav>
-
-    </div>
-
-    <div class="content">
-
-        {% with messages = get_flashed_messages(with_categories=true) %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
 
         {% if messages %}
 
-        <div class="flash-wrap">
+            <div class="mx-auto max-w-7xl px-6 pt-5">
 
-            {% for category,message in messages %}
+                {% for category, message in messages %}
 
-            <div class="flash {{ category }}">
+                    <div class="mb-3 rounded-lg border px-4 py-3 text-sm
 
-                {{ message }}
+                        {% if category == 'success' %}
+
+                            border-green-200 bg-green-50 text-green-700
+
+                        {% elif category == 'danger' or category == 'error' %}
+
+                            border-red-200 bg-red-50 text-red-700
+
+                        {% elif category == 'warning' %}
+
+                            border-yellow-200 bg-yellow-50 text-yellow-700
+
+                        {% else %}
+
+                            border-blue-200 bg-blue-50 text-blue-700
+
+                        {% endif %}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
 
             </div>
 
-            {% endfor %}
-
-        </div>
-
         {% endif %}
 
-        {% endwith %}
+    {% endwith %}
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
 
         {% block content %}
 
         {% endblock %}
 
-    </div>
+    </main>
 
-</div>
 
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="mt-20 border-t border-slate-200 bg-white">
+
+        <div class="mx-auto max-w-7xl px-6 py-8">
+
+            <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+
+                <div class="text-sm text-slate-500">
+
+                    © 2026 {{ settings.company_name or 'WeighCare' }}.
+
+                    All rights reserved.
+
+                </div>
+
+                <div class="text-sm text-slate-500">
+
+                    Service & Repair Management System
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block extra_js %}
+    {% endblock %}
 
 </body>
 

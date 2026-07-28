@@ -15,7 +15,7 @@ Manage all registered customers
 {% block topbar_actions %}
 
 <a href="{{ url_for('add_customer') }}"
-   class="btn btn-primary">
+class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700">
 
     <i class="fa-solid fa-user-plus"></i>
 
@@ -27,81 +27,115 @@ Manage all registered customers
 
 {% block content %}
 
-<div class="card">
+<div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
 
-    <div class="card-header">
+    <!-- Header -->
 
-        {{ customers|length }} Customer(s)
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+
+        <div>
+
+            <h2 class="text-xl font-bold text-slate-900">
+                Registered Customers
+            </h2>
+
+            <p class="mt-1 text-sm text-slate-500">
+                {{ customers|length }} Customer(s)
+            </p>
+
+        </div>
 
     </div>
 
-    <div class="table-wrap">
+    <!-- Table -->
 
-        <table>
+    <div class="overflow-x-auto">
 
-            <thead>
+        <table class="min-w-full divide-y divide-slate-200">
+
+            <thead class="bg-slate-50">
 
             <tr>
 
-                <th>ID</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase text-slate-500">ID</th>
 
-                <th>Name</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase text-slate-500">Customer</th>
 
-                <th>Phone</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase text-slate-500">Phone</th>
 
-                <th>Username</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase text-slate-500">Username</th>
 
-                <th>Account</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase text-slate-500">Account</th>
 
-                <th>Status</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase text-slate-500">Status</th>
 
-                <th>Actions</th>
+                <th class="px-6 py-4 text-right text-xs font-semibold uppercase text-slate-500">Actions</th>
 
             </tr>
 
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-slate-100">
 
             {% for customer in customers %}
 
-            <tr>
+            <tr class="hover:bg-slate-50">
 
-                <td>
+                <td class="px-6 py-5 font-medium text-slate-500">
 
                     #{{ "%04d"|format(customer.id) }}
 
                 </td>
 
-                <td>
+                <td class="px-6 py-5">
 
-                    <a href="{{ url_for('customer_details',
-                                        customer_id=customer.id) }}"
-                       style="font-weight:600;">
+                    <a href="{{ url_for('customer_details', customer_id=customer.id) }}"
 
-                        {{ customer.name }}
+                    class="flex items-center gap-3">
+
+                        <div class="flex h-11 w-11 items-center justify-center rounded-full bg-green-100 font-bold text-green-700">
+
+                            {{ customer.name[:1]|upper }}
+
+                        </div>
+
+                        <div>
+
+                            <div class="font-semibold text-slate-900">
+
+                                {{ customer.name }}
+
+                            </div>
+
+                            <div class="text-sm text-slate-500">
+
+                                Customer
+
+                            </div>
+
+                        </div>
 
                     </a>
 
                 </td>
 
-                <td>
+                <td class="px-6 py-5 text-slate-600">
 
                     {{ customer.phone }}
 
                 </td>
 
-                <td>
+                <td class="px-6 py-5 text-slate-600">
 
                     {{ customer.username }}
 
                 </td>
 
-                <td>
+                <td class="px-6 py-5">
 
                     {% if customer.account_status=="Activated" %}
 
-                    <span class="badge badge-completed">
+                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
 
                         Activated
 
@@ -109,7 +143,7 @@ Manage all registered customers
 
                     {% else %}
 
-                    <span class="badge badge-pending">
+                    <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
 
                         Pending
 
@@ -119,11 +153,11 @@ Manage all registered customers
 
                 </td>
 
-                <td>
+                <td class="px-6 py-5">
 
                     {% if customer.customer_status=="Active" %}
 
-                    <span class="badge badge-completed">
+                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
 
                         Active
 
@@ -131,7 +165,7 @@ Manage all registered customers
 
                     {% else %}
 
-                    <span class="badge badge-pending">
+                    <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
 
                         Inactive
 
@@ -141,15 +175,15 @@ Manage all registered customers
 
                 </td>
 
-                <td>
+                <td class="px-6 py-5">
 
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <div class="flex justify-end gap-2 flex-wrap">
 
-                        <a href="{{ url_for('edit_customer',
-                                            customer_id=customer.id) }}"
-                           class="btn btn-outline btn-sm">
+                        <a href="{{ url_for('edit_customer', customer_id=customer.id) }}"
 
-                            <i class="fa-solid fa-pen"></i>
+                        class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+
+                            <i class="fa-solid fa-pen mr-1"></i>
 
                             Edit
 
@@ -157,13 +191,13 @@ Manage all registered customers
 
                         {% if customer.customer_status=="Active" %}
 
-                        <a href="{{ url_for('deactivate_customer',
-                                            customer_id=customer.id) }}"
-                           class="btn btn-sm"
-                           style="background:#ef4444;color:white;"
-                           onclick="return confirm('Deactivate this customer?')">
+                        <a href="{{ url_for('deactivate_customer', customer_id=customer.id) }}"
 
-                            <i class="fa-solid fa-user-slash"></i>
+                        onclick="return confirm('Deactivate this customer?')"
+
+                        class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700">
+
+                            <i class="fa-solid fa-user-slash mr-1"></i>
 
                             Deactivate
 
@@ -171,13 +205,13 @@ Manage all registered customers
 
                         {% else %}
 
-                        <a href="{{ url_for('activate_customer_admin',
-                                            customer_id=customer.id) }}"
-                           class="btn btn-sm"
-                           style="background:#16a34a;color:white;"
-                           onclick="return confirm('Activate this customer?')">
+                        <a href="{{ url_for('activate_customer_admin', customer_id=customer.id) }}"
 
-                            <i class="fa-solid fa-user-check"></i>
+                        onclick="return confirm('Activate this customer?')"
+
+                        class="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-700">
+
+                            <i class="fa-solid fa-user-check mr-1"></i>
 
                             Activate
 
@@ -195,21 +229,37 @@ Manage all registered customers
 
             <tr>
 
-                <td colspan="7">
+                <td colspan="7" class="px-6 py-16">
 
-                    <div class="empty-state">
+                    <div class="text-center">
 
-                        <span class="icon">
+                        <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-slate-100">
 
-                            👥
+                            <i class="fa-solid fa-users text-3xl text-slate-400"></i>
 
-                        </span>
+                        </div>
 
-                        <p>
+                        <h3 class="mt-6 text-xl font-bold text-slate-800">
 
-                            No customers found.
+                            No Customers Found
+
+                        </h3>
+
+                        <p class="mt-2 text-slate-500">
+
+                            Add your first customer to get started.
 
                         </p>
+
+                        <a href="{{ url_for('add_customer') }}"
+
+                        class="mt-6 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700">
+
+                            <i class="fa-solid fa-user-plus"></i>
+
+                            Add Customer
+
+                        </a>
 
                     </div>
 

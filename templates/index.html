@@ -1,385 +1,87 @@
 {% extends "base.html" %}
 
-
-{% block title %}
-
-{{ settings.company_name or 'Home' }}
-
-{% endblock %}
-
+{% block title %}{{ settings.company_name or 'WeighCare' }}{% endblock %}
 
 {% block content %}
-
-
-<!-- =====================================================
-     ANNOUNCEMENT
-===================================================== -->
-
 {% if settings.announcement %}
-
-<div class="announcement-bar">
-
-    <i class="fa-solid fa-bullhorn"></i>
-
-    <span>
-
-        {{ settings.announcement }}
-
-    </span>
-
-</div>
-
+<section class="border-b border-brand-100 bg-brand-50">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 px-6 py-3 text-sm font-medium text-brand-800">
+        <i class="fa-solid fa-bullhorn text-brand-600"></i><span>{{ settings.announcement }}</span>
+    </div>
+</section>
 {% endif %}
 
-
-
-<!-- =====================================================
-     HERO SECTION
-===================================================== -->
-
-<div class="hero">
-
-
-    <div class="hero-content">
-
-
-        <!-- HERO TEXT -->
-
-        <div class="hero-text">
-
-
-            <div class="hero-eyebrow">
-
-                <i class="fa-solid fa-bolt"></i>
-
-                Weighing Machine Specialists
-
+<section class="relative overflow-hidden border-b border-green-100 bg-linear-to-br from-white via-white to-green-50">
+    <div class="mx-auto grid max-w-7xl items-center gap-8 px-6 py-14 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+        <div class="relative z-10">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-4 py-2 text-xs font-bold text-brand-700 shadow-sm">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-600"><i class="fa-solid fa-scale-balanced text-[10px]"></i></span>
+                RELIABLE WEIGHING SOLUTIONS
             </div>
-
-
-            <h1>
-
-                {{ settings.hero_title
-                   or
-                   'Welcome to Our Company'
-                }}
-
+            <h1 class="max-w-xl text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
+                {{ settings.hero_title or 'We Care for Your' }}
+                <span class="block text-brand-600">Weighing Needs</span>
             </h1>
-
-
-            <p>
-
-                {{ settings.hero_subtitle
-                   or
-                   'Professional weighing machine services'
-                }}
-
+            <p class="mt-5 max-w-lg text-base leading-7 text-slate-600 sm:text-lg">
+                {{ settings.hero_subtitle or 'Service, calibration & annual stamping — all in one place.' }}
             </p>
-
-
-
-            <!-- OFFICE STATUS -->
-
             {% if settings.office_status %}
-
-            <div class="office-status">
-
-
-                {% if settings.office_status == "Open" %}
-
-                    <span class="status-dot status-open"></span>
-
-                    <span>
-                        Open Today
-                    </span>
-
-
-                {% elif settings.office_status == "Closed" %}
-
-                    <span class="status-dot status-closed"></span>
-
-                    <span>
-                        Closed Today
-                    </span>
-
-
-                {% elif settings.office_status == "Holiday" %}
-
-                    <span class="status-dot status-holiday"></span>
-
-                    <span>
-                        Holiday
-                    </span>
-
-
-                {% elif settings.office_status == "Emergency Service Only" %}
-
-                    <span class="status-dot status-emergency"></span>
-
-                    <span>
-                        Emergency Service Only
-                    </span>
-
-                {% endif %}
-
-
+            <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm">
+                <span class="h-2.5 w-2.5 rounded-full {% if settings.office_status == 'Open' %}bg-brand-500{% else %}bg-amber-400{% endif %}"></span>{{ settings.office_status }} Today
             </div>
-
             {% endif %}
-
-
-
-            <!-- HERO BUTTONS -->
-
-            <div class="hero-actions">
-
-
-                <!-- CORRECT ENDPOINT -->
-
-                <a href="{{ url_for('request_page') }}"
-                   class="btn btn-primary">
-
-                    <i class="fa-solid fa-paper-plane"></i>
-
-                    Request Service
-
-                </a>
-
-
-                <!-- CORRECT ENDPOINT -->
-
-                <a href="{{ url_for('about') }}"
-                   class="btn btn-outline">
-
-                    <i class="fa-solid fa-circle-info"></i>
-
-                    About Us
-
-                </a>
-
-
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="{{ url_for('request_page') }}" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-green-200 transition hover:-translate-y-0.5 hover:bg-brand-700"><i class="fa-solid fa-paper-plane"></i> Request Service</a>
+                <a href="{{ url_for('about') }}" class="inline-flex items-center gap-2 rounded-lg border border-brand-200 bg-white/80 px-5 py-3 text-sm font-bold text-brand-700 transition hover:bg-brand-50">Learn More <i class="fa-solid fa-arrow-right text-xs"></i></a>
             </div>
-
-
         </div>
 
-
-
-        <!-- OPTIONAL HERO IMAGE -->
-
-        {% if settings.hero_image %}
-
-        <div class="hero-image">
-
-            <img
-                src="{{ url_for(
-                    'static',
-                    filename='uploads/hero/' ~ settings.hero_image
-                ) }}"
-                alt="Company Image">
-
+        <div class="relative flex min-h-92.5 items-center justify-center">
+            {% if settings.hero_image %}
+            <img src="{{ url_for('static', filename='uploads/hero/' ~ settings.hero_image) }}" alt="Professional weighing machine" class="relative z-10 max-h-97.5 w-full rounded-4xl object-cover shadow-xl shadow-green-950/10">
+            {% else %}
+            <svg class="relative z-10 w-full max-w-md drop-shadow-2xl" viewBox="0 0 560 360" role="img" aria-label="Digital platform weighing scale">
+                <ellipse cx="282" cy="320" rx="191" ry="18" fill="#a4d4a7" opacity=".45"/>
+                <path d="M125 240h260l38 58H91z" fill="#136b45"/>
+                <path d="M120 230h265l30 53H92z" fill="#2d3c49"/>
+                <path d="M129 223h250l26 45H104z" fill="#8d9aa1"/>
+                <path d="M151 210h210l23 36H130z" fill="#e7eff0"/>
+                <path d="M165 178h178l21 36H145z" fill="#c8d2d4"/>
+                <path d="M177 167h155l20 36H157z" fill="#f6fbfa"/>
+                <path d="M300 169h34l4-94h-42z" fill="#455762"/>
+                <path d="M307 165h19l2-88h-24z" fill="#87979c"/>
+                <rect x="280" y="42" width="102" height="54" rx="6" fill="#1b2d37" transform="rotate(5 280 42)"/>
+                <rect x="289" y="51" width="82" height="32" rx="3" fill="#9fe5c0" transform="rotate(5 289 51)"/>
+                <text x="299" y="74" fill="#0a5b3b" font-size="19" font-family="monospace" font-weight="700" transform="rotate(5 299 74)">00.00</text>
+                <circle cx="355" cy="84" r="3" fill="#1f9960"/>
+                <path d="M91 283h324v12H91z" fill="#0e583a"/>
+                <path d="M105 296h38v10h-38zm258 0h38v10h-38z" fill="#102d3b"/>
+            </svg>
+            {% endif %}
         </div>
-
-        {% endif %}
-
-
     </div>
+</section>
 
-</div>
-
-
-
-<!-- =====================================================
-     OFFICE INFORMATION
-===================================================== -->
-
-<div class="info-grid">
-
-
-    {% if settings.office_address %}
-
-    <div class="info-card">
-
-        <i class="fa-solid fa-location-dot"></i>
-
-        <div>
-
-            <h3>
-                Office Address
-            </h3>
-
-            <p>
-
-                {{ settings.office_address }}
-
-            </p>
-
-        </div>
-
+<section class="relative z-10 mx-auto -mt-1 max-w-7xl px-6">
+    <div class="grid overflow-hidden rounded-b-2xl border border-t-0 border-green-100 bg-white shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-center gap-3 border-b border-green-100 p-5 sm:border-r lg:border-b-0"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><i class="fa-solid fa-users"></i></span><div><p class="mb-0 text-lg font-extrabold text-brand-700">500+</p><p class="mb-0 text-xs text-slate-500">Happy Customers</p></div></div>
+        <div class="flex items-center gap-3 border-b border-green-100 p-5 lg:border-r lg:border-b-0"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><i class="fa-solid fa-screwdriver-wrench"></i></span><div><p class="mb-0 text-lg font-extrabold text-brand-700">2000+</p><p class="mb-0 text-xs text-slate-500">Machines Serviced</p></div></div>
+        <div class="flex items-center gap-3 border-b border-green-100 p-5 sm:border-r lg:border-b-0"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><i class="fa-solid fa-id-badge"></i></span><div><p class="mb-0 text-lg font-extrabold text-brand-700">5+</p><p class="mb-0 text-xs text-slate-500">Expert Technicians</p></div></div>
+        <div class="flex items-center gap-3 p-5"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><i class="fa-solid fa-award"></i></span><div><p class="mb-0 text-lg font-extrabold text-brand-700">10+</p><p class="mb-0 text-xs text-slate-500">Years of Experience</p></div></div>
     </div>
+</section>
 
-    {% endif %}
-
-
-
-    {% if settings.phone %}
-
-    <div class="info-card">
-
-        <i class="fa-solid fa-phone"></i>
-
-        <div>
-
-            <h3>
-                Contact Us
-            </h3>
-
-            <p>
-
-                {{ settings.phone }}
-
-            </p>
-
+<section class="bg-[#f8fbf8] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-6">
+        <div class="mx-auto max-w-2xl text-center"><p class="font-bold text-brand-600">WHY CHOOSE US</p><h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">Service you can count on</h2><p class="mt-3 text-slate-600">Dependable support for every weighing requirement.</p></div>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {% set benefits = [('fa-stopwatch', 'On-time Service', 'We value your time and ensure on-time service.'), ('fa-user-check', 'Experienced Team', 'Our technicians are highly skilled and trained.'), ('fa-scale-balanced', 'Quality Assurance', 'We use genuine parts and best practices.'), ('fa-shield-heart', 'Customer Satisfaction', 'Your satisfaction is our top priority.')] %}
+            {% for icon, title, text in benefits %}<article class="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-lg"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><i class="fa-solid {{ icon }}"></i></span><h3 class="mt-5 text-base font-bold text-slate-900">{{ title }}</h3><p class="mt-2 text-sm leading-6 text-slate-500">{{ text }}</p></article>{% endfor %}
         </div>
-
     </div>
-
-    {% endif %}
-
-
-
-    {% if settings.working_hours %}
-
-    <div class="info-card">
-
-        <i class="fa-solid fa-clock"></i>
-
-        <div>
-
-            <h3>
-                Working Hours
-            </h3>
-
-            <p>
-
-                {{ settings.working_hours }}
-
-            </p>
-
-        </div>
-
-    </div>
-
-    {% endif %}
-
-
-</div>
-
-
-<!-- =====================================================
-     SERVICES
-===================================================== -->
+</section>
 
 {% if services %}
-
-<div class="section-header">
-
-    <h2>
-        Our Services
-    </h2>
-
-    <p>
-        Professional solutions for your weighing equipment.
-    </p>
-
-</div>
-
-
-<div class="services-grid">
-
-    {% for service in services %}
-
-    <div class="service-box">
-
-        {% if service.icon %}
-
-        <i
-            class="{{ service.icon }}"
-            style="
-                color:var(--neon);
-                font-size:28px;
-                margin-bottom:12px;
-            "
-        ></i>
-
-        {% endif %}
-
-
-        <h3>
-
-            {{ service.title }}
-
-        </h3>
-
-
-        {% if service.description %}
-
-        <p>
-
-            {{ service.description }}
-
-        </p>
-
-        {% endif %}
-
-    </div>
-
-    {% endfor %}
-
-</div>
-
+<section class="bg-white py-16 sm:py-20"><div class="mx-auto max-w-7xl px-6"><div class="mx-auto max-w-2xl text-center"><p class="font-bold text-brand-600">WHAT WE DO</p><h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">Our Services</h2></div><div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for service in services %}<article class="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-lg"><div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-xl text-brand-600"><i class="{{ service.icon or 'fa-solid fa-screwdriver-wrench' }}"></i></div><h3 class="mt-5 text-xl font-bold text-slate-900">{{ service.title }}</h3>{% if service.description %}<p class="mt-3 leading-7 text-slate-600">{{ service.description }}</p>{% endif %}</article>{% endfor %}</div></div></section>
 {% endif %}
-
-<!-- =====================================================
-     ABOUT US PREVIEW
-===================================================== -->
-
-{% if settings.about_us %}
-
-<div class="about-preview">
-
-
-    <div class="section-header">
-
-        <h2>
-
-            About Us
-
-        </h2>
-
-    </div>
-
-
-    <p>
-
-        {{ settings.about_us }}
-
-    </p>
-
-
-    <a href="{{ url_for('about') }}"
-       class="btn btn-outline">
-
-        Learn More
-
-        <i class="fa-solid fa-arrow-right"></i>
-
-    </a>
-
-
-</div>
-
-{% endif %}
-
-
 {% endblock %}

@@ -14,214 +14,167 @@ Welcome back, {{ session.username }}
 
 {% block content %}
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-<div class="flash-wrap">
-    {% for cat, msg in messages %}
-    <div class="flash {{ cat }}">
-        {{ msg }}
-    </div>
-    {% endfor %}
-</div>
-{% endif %}
-{% endwith %}
+<div class="space-y-8">
 
-<!-- ========================= -->
-<!-- Statistics -->
-<!-- ========================= -->
+    <!-- STATS -->
+    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
-<div class="stats-grid">
-
-    <div class="stat-card">
-        <div class="stat-icon cyan">
-            <i class="fa-solid fa-users"></i>
-        </div>
-
-        <div>
-            <div class="stat-number">
-                {{ total_customers }}
-            </div>
-
-            <div class="stat-label">
-                Total Customers
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-green-700">
+                    <i class="fa-solid fa-users text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-extrabold text-slate-900">
+                        {{ total_customers }}
+                    </div>
+                    <div class="mt-1 text-sm font-medium text-slate-500">
+                        Total Customers
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="stat-card">
-
-        <div class="stat-icon amber">
-            <i class="fa-solid fa-clock"></i>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-700">
+                    <i class="fa-solid fa-clock text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-extrabold text-slate-900">
+                        {{ pending }}
+                    </div>
+                    <div class="mt-1 text-sm font-medium text-slate-500">
+                        Pending Requests
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div>
-
-            <div class="stat-number">
-                {{ pending }}
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-green-700">
+                    <i class="fa-solid fa-circle-check text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-extrabold text-slate-900">
+                        {{ completed }}
+                    </div>
+                    <div class="mt-1 text-sm font-medium text-slate-500">
+                        Completed
+                    </div>
+                </div>
             </div>
-
-            <div class="stat-label">
-                Pending Requests
-            </div>
-
         </div>
 
-    </div>
-
-    <div class="stat-card">
-
-        <div class="stat-icon green">
-            <i class="fa-solid fa-circle-check"></i>
-        </div>
-
-        <div>
-
-            <div class="stat-number">
-                {{ completed }}
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                    <i class="fa-solid fa-hard-hat text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-extrabold text-slate-900">
+                        {{ workers }}
+                    </div>
+                    <div class="mt-1 text-sm font-medium text-slate-500">
+                        Total Workers
+                    </div>
+                </div>
             </div>
-
-            <div class="stat-label">
-                Completed
-            </div>
-
         </div>
 
     </div>
 
-    <div class="stat-card">
 
-        <div class="stat-icon purple">
-            <i class="fa-solid fa-hard-hat"></i>
-        </div>
+    <!-- RECENT REQUESTS -->
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
 
-        <div>
-
-            <div class="stat-number">
-                {{ workers }}
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900">
+                    Recent Requests
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Latest submitted customer requests
+                </p>
             </div>
 
-            <div class="stat-label">
-                Total Workers
-            </div>
-
+            <a href="/admin/requests"
+               class="inline-flex items-center rounded-lg border border-green-200 px-4 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-50">
+                View All
+            </a>
         </div>
 
-    </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50">
+                    <tr class="text-left text-slate-600">
+                        <th class="px-6 py-4 font-semibold">ID</th>
+                        <th class="px-6 py-4 font-semibold">Customer</th>
+                        <th class="px-6 py-4 font-semibold">Machine</th>
+                        <th class="px-6 py-4 font-semibold">Status</th>
+                    </tr>
+                </thead>
 
-</div>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    {% for r in recent_requests %}
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-6 py-4 font-mono text-slate-500">
+                            #{{ "%04d"|format(r.id) }}
+                        </td>
 
-<!-- ========================= -->
-<!-- Recent Requests -->
-<!-- ========================= -->
+                        <td class="px-6 py-4 font-medium text-slate-900">
+                            {{ r.name }}
+                        </td>
 
-<div class="card">
+                        <td class="px-6 py-4 text-slate-700">
+                            {{ r.machine_type }}
+                        </td>
 
-    <div class="card-header"
-         style="display:flex;
-         justify-content:space-between;
-         align-items:center;">
-
-        <span>Recent Requests</span>
-
-        <a href="/admin/requests"
-           class="btn btn-outline btn-sm">
-
-            View All
-
-        </a>
-
-    </div>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>ID</th>
-                    <th>Customer</th>
-                    <th>Machine</th>
-                    <th>Status</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                {% for r in recent_requests %}
-
-                <tr>
-
-                    <td style="font-family:monospace;color:var(--text-muted);">
-                        #{{ "%04d"|format(r.id) }}
-                    </td>
-
-                    <td style="font-weight:500;">
-                        {{ r.name }}
-                    </td>
-
-                    <td>
-                        {{ r.machine_type }}
-                    </td>
-
-                    <td>
-
-                        {% if r.status=="Pending" %}
-                        <span class="badge badge-pending">
-                            Pending
-                        </span>
-
-                        {% elif r.status=="Assigned" %}
-                        <span class="badge badge-assigned">
-                            Assigned
-                        </span>
-
-                        {% elif r.status=="In Progress" %}
-                        <span class="badge badge-inprogress">
-                            In Progress
-                        </span>
-
-                        {% elif r.status=="Completed" %}
-                        <span class="badge badge-completed">
-                            Completed
-                        </span>
-
-                        {% endif %}
-
-                    </td>
-
-                </tr>
-
-                {% else %}
-
-                <tr>
-
-                    <td colspan="4">
-
-                        <div class="empty-state">
-
-                            <span class="icon">
-                                📋
-                            </span>
-
-                            <p>
-                                No requests yet.
-                            </p>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
+                        <td class="px-6 py-4">
+                            {% if r.status == "Pending" %}
+                                <span class="inline-flex rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
+                                    Pending
+                                </span>
+                            {% elif r.status == "Assigned" %}
+                                <span class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+                                    Assigned
+                                </span>
+                            {% elif r.status == "In Progress" %}
+                                <span class="inline-flex rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
+                                    In Progress
+                                </span>
+                            {% elif r.status == "Completed" %}
+                                <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                    Completed
+                                </span>
+                            {% else %}
+                                <span class="text-slate-600">
+                                    {{ r.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-14">
+                            <div class="flex flex-col items-center justify-center text-center">
+                                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-3xl">
+                                    📋
+                                </div>
+                                <p class="mt-4 text-lg font-semibold text-slate-900">
+                                    No requests yet.
+                                </p>
+                                <p class="mt-2 text-sm text-slate-600">
+                                    New customer requests will appear here.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
     </div>
 

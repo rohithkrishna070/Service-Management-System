@@ -14,32 +14,26 @@ Manage and assign all service requests
 
 {% block topbar_actions %}
 
-<form method="GET" style="display:flex;gap:8px;align-items:center;">
+<form method="GET" class="flex items-center gap-3">
 
-    <div class="search-bar">
-
-        <i class="fa-solid fa-magnifying-glass"></i>
-
+    <div class="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 shadow-sm">
+        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
         <input type="text"
                name="search"
                value="{{ search }}"
-               placeholder="Search customer...">
-
+               placeholder="Search customer..."
+               class="w-56 bg-transparent text-sm outline-none placeholder:text-slate-400">
     </div>
 
-    <button class="btn btn-outline btn-sm">
+    <button class="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-700">
         Search
     </button>
 
     {% if search %}
-
     <a href="/admin/requests"
-       class="btn btn-outline btn-sm">
-
+       class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
         Clear
-
     </a>
-
     {% endif %}
 
 </form>
@@ -48,301 +42,206 @@ Manage and assign all service requests
 
 {% block content %}
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-
-<div class="flash-wrap">
-
-    {% for cat,msg in messages %}
-
-    <div class="flash {{ cat }}">
-
-        {{ msg }}
-
-    </div>
-
-    {% endfor %}
-
-</div>
-
-{% endif %}
-{% endwith %}
-
-
-<div class="card">
-
-    <div class="card-header">
-
-        {{ requests|length }} Request(s)
-
-    </div>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-
-            <tr>
-
-                <th>#</th>
-
-                <th>Customer</th>
-
-                <th>Phone</th>
-
-                <th>Machine</th>
-
-                <th>Problem</th>
-
-                <th>Status</th>
-
-                <th>Payment</th>
-
-                <th>Customer Files</th>
-
-                <th>Repair Reports</th>
-
-                <th>Actions</th>
-
-            </tr>
-
-            </thead>
-
-            <tbody>
-
-            {% for r in requests %}
-
-            <tr>
-
-                <td style="font-family:monospace;color:var(--text-muted);">
-
-                    #{{ "%04d"|format(r.id) }}
-
-                </td>
-
-                <td style="font-weight:500;">
-
-                    {{ r.name }}
-
-                </td>
-
-                <td>
-
-                    {{ r.phone }}
-
-                </td>
-
-                <td>
-
-                    {{ r.machine_type }}
-
-                </td>
-
-                <td style="max-width:180px;white-space:normal;">
-
-                    {{ r.problem[:50] }}
-
-                    {% if r.problem|length > 50 %}
-
-                    ...
-
-                    {% endif %}
-
-                </td>
-
-                <td>
-
-                    {% if r.status=="Pending" %}
-
-                    <span class="badge badge-pending">
-
-                        Pending
-
-                    </span>
-
-                    {% elif r.status=="Assigned" %}
-
-                    <span class="badge badge-assigned">
-
-                        Assigned
-
-                    </span>
-
-                    {% elif r.status=="In Progress" %}
-
-                    <span class="badge badge-inprogress">
-
-                        In Progress
-
-                    </span>
-
-                    {% elif r.status=="Completed" %}
-
-                    <span class="badge badge-completed">
-
-                        Completed
-
-                    </span>
-
-                    {% endif %}
-
-                </td>
-
-                <td>
-
-                    {% if r.payment_status=="Pending" %}
-
-                    <span class="badge badge-pending">
-
-                        Payment Pending
-
-                    </span>
-
-                    {% else %}
-
-                    <span class="badge badge-completed">
-
-                        Paid
-
-                    </span>
-
-                    {% endif %}
-
-                </td>
-
-                <td>
-
-                    <a href="/customer_files/{{ r.id }}"
-                       class="btn btn-outline btn-sm">
-
-                        View Files
-
-                        {% if r.total_files>0 %}
-
-                        ({{ r.total_files }})
-
-                        {% endif %}
-
-                    </a>
-
-                </td>
-
-                <td>
-
-                    <a href="/documents/{{ r.id }}"
-                       class="btn btn-outline btn-sm">
-
-                        Manage Reports
-
-                    </a>
-
-                </td>
-
-                <td>
-
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-
-                        <a href="/assign_worker/{{ r.id }}"
-                           class="btn btn-outline btn-sm">
-
-                            <i class="fa-solid fa-user-plus"></i>
-
-                            Assign
-
-                        </a>
-
-                        {% if r.status!="Completed" %}
-
-                        <a href="/update_status/{{ r.id }}/In Progress"
-                           class="btn btn-outline btn-sm">
-
-                            <i class="fa-solid fa-play"></i>
-
-                        </a>
-
-                        <a href="/update_status/{{ r.id }}/Completed"
-                           class="btn btn-sm"
-                           style="background:rgba(0,230,118,.12);
-                                  color:var(--accent-green);
-                                  border:1px solid rgba(0,230,118,.3);">
-
-                            <i class="fa-solid fa-check"></i>
-
-                        </a>
-
-                        {% endif %}
-
-                        {% if r.status=="Completed" %}
-
-                        <a href="/upload_document/{{ r.id }}"
-                           class="btn btn-outline btn-sm">
-
-                            Upload Files
-
-                        </a>
-
-                        {% endif %}
-
-                        {% if r.payment_status=="Pending" %}
-
-                        <a href="/update_payment/{{ r.id }}/Paid"
-                           class="btn btn-sm"
-                           style="background:#16a34a;color:white;">
-
-                            Mark Paid
-
-                        </a>
-
-                        {% else %}
-
-                        <a href="/update_payment/{{ r.id }}/Pending"
-                           class="btn btn-sm"
-                           style="background:#ef4444;color:white;">
-
-                            Mark Pending
-
-                        </a>
-
-                        {% endif %}
-
-                    </div>
-
-                </td>
-
-            </tr>
-
-            {% else %}
-
-            <tr>
-
-                <td colspan="10">
-
-                    <div class="empty-state">
-
-                        <span class="icon">
-
-                            📋
-
-                        </span>
-
-                        <p>
-
-                            No requests found.
-
-                        </p>
-
-                    </div>
-
-                </td>
-
-            </tr>
-
-            {% endfor %}
-
-            </tbody>
-
-        </table>
+<div class="space-y-6">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for cat, msg in messages %}
+            <div class="rounded-lg border px-4 py-3 text-sm
+                {% if cat == 'success' %}
+                    border-green-200 bg-green-50 text-green-700
+                {% elif cat == 'danger' or cat == 'error' %}
+                    border-red-200 bg-red-50 text-red-700
+                {% elif cat == 'warning' %}
+                    border-yellow-200 bg-yellow-50 text-yellow-700
+                {% else %}
+                    border-blue-200 bg-blue-50 text-blue-700
+                {% endif %}">
+                {{ msg }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900">
+                    {{ requests|length }} Request(s)
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Review, assign, and update service requests
+                </p>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50">
+                    <tr class="text-left text-slate-600">
+                        <th class="px-6 py-4 font-semibold">#</th>
+                        <th class="px-6 py-4 font-semibold">Customer</th>
+                        <th class="px-6 py-4 font-semibold">Phone</th>
+                        <th class="px-6 py-4 font-semibold">Machine</th>
+                        <th class="px-6 py-4 font-semibold">Problem</th>
+                        <th class="px-6 py-4 font-semibold">Status</th>
+                        <th class="px-6 py-4 font-semibold">Payment</th>
+                        <th class="px-6 py-4 font-semibold">Customer Files</th>
+                        <th class="px-6 py-4 font-semibold">Repair Reports</th>
+                        <th class="px-6 py-4 font-semibold">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-200 bg-white">
+
+                {% for r in requests %}
+
+                    <tr class="align-top hover:bg-slate-50">
+
+                        <td class="px-6 py-4 font-mono text-slate-500">
+                            #{{ "%04d"|format(r.id) }}
+                        </td>
+
+                        <td class="px-6 py-4 font-medium text-slate-900">
+                            {{ r.name }}
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-700">
+                            {{ r.phone }}
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-700">
+                            {{ r.machine_type }}
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-700">
+                            {{ r.problem[:50] }}
+                            {% if r.problem|length > 50 %}
+                                ...
+                            {% endif %}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {% if r.status == "Pending" %}
+                                <span class="inline-flex rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
+                                    Pending
+                                </span>
+                            {% elif r.status == "Assigned" %}
+                                <span class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+                                    Assigned
+                                </span>
+                            {% elif r.status == "In Progress" %}
+                                <span class="inline-flex rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
+                                    In Progress
+                                </span>
+                            {% elif r.status == "Completed" %}
+                                <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                    Completed
+                                </span>
+                            {% else %}
+                                <span class="text-slate-600">{{ r.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {% if r.payment_status == "Pending" %}
+                                <span class="inline-flex rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
+                                    Payment Pending
+                                </span>
+                            {% else %}
+                                <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                    Paid
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <a href="/customer_files/{{ r.id }}"
+                               class="inline-flex items-center gap-2 rounded-lg border border-green-200 px-4 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-50">
+                                View Files
+                                {% if r.total_files > 0 %}
+                                    ({{ r.total_files }})
+                                {% endif %}
+                            </a>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <a href="/documents/{{ r.id }}"
+                               class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                Manage Reports
+                            </a>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <div class="flex flex-wrap gap-2">
+
+                                <a href="/assign_worker/{{ r.id }}"
+                                   class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                    Assign
+                                </a>
+
+                                {% if r.status != "Completed" %}
+                                <a href="/update_status/{{ r.id }}/In Progress"
+                                   class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                    <i class="fa-solid fa-play"></i>
+                                </a>
+
+                                <a href="/update_status/{{ r.id }}/Completed"
+                                   class="inline-flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-100">
+                                    <i class="fa-solid fa-check"></i>
+                                </a>
+                                {% endif %}
+
+                                {% if r.status == "Completed" %}
+                                <a href="/upload_document/{{ r.id }}"
+                                   class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                    Upload Files
+                                </a>
+                                {% endif %}
+
+                                {% if r.payment_status == "Pending" %}
+                                <a href="/update_payment/{{ r.id }}/Paid"
+                                   class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-700">
+                                    Mark Paid
+                                </a>
+                                {% else %}
+                                <a href="/update_payment/{{ r.id }}/Pending"
+                                   class="inline-flex items-center gap-2 rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600">
+                                    Mark Pending
+                                </a>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="10" class="px-6 py-14">
+                            <div class="flex flex-col items-center justify-center text-center">
+                                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-3xl">
+                                    📋
+                                </div>
+                                <p class="mt-4 text-lg font-semibold text-slate-900">
+                                    No requests found.
+                                </p>
+                                <p class="mt-2 text-sm text-slate-600">
+                                    Try clearing the search or wait for new requests.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
 
     </div>
 

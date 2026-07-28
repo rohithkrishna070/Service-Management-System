@@ -32,106 +32,114 @@ Annual Stamping Dashboard
 </div>
 
 
-<div class="card">
+<div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
-    <div class="card-body">
+<form method="GET" class="flex flex-col gap-4 md:flex-row">
 
-        <form method="GET">
+<input
+type="text"
+name="search"
+value="{{ request.args.get('search','') }}"
+placeholder="Search customer..."
+class="flex-1 rounded-lg border border-slate-300 px-4 py-3 focus:border-green-500 focus:outline-none">
 
-            <div class="search-box">
+<button
+class="rounded-lg bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700">
 
-                <input
-                    type="text"
-                    name="search"
-                    placeholder="Search Customer..."
-                    value="{{ request.args.get('search','') }}"
-                >
+<i class="fa-solid fa-search mr-2"></i>
 
-                <button
-                    type="submit"
-                    class="btn btn-primary">
+Search
 
-                    <i class="fa-solid fa-magnifying-glass"></i>
+</button>
 
-                    Search
+</form>
 
-                </button>
-
-            </div>
-
-        </form>
-
+</div>
     </div>
 
 </div>
 
 
-<div class="dashboard-grid">
+<div class="rounded-2xl bg-red-50 p-6">
 
-    <div class="stat-card">
+<div class="text-sm font-semibold text-red-600">
+Overdue
+</div>
 
-        <h3>🔴 Overdue</h3>
-
-        <h2>{{ overdue }}</h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <h3>🟠 Due This Month</h3>
-
-        <h2>{{ due_this_month }}</h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <h3>🟡 Due Next Month</h3>
-
-        <h2>{{ due_next_month }}</h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <h3>⚪ Completed</h3>
-
-        <h2>{{ completed }}</h2>
-
-    </div>
+<div class="mt-2 text-4xl font-bold text-red-700">
+{{ overdue }}
+</div>
 
 </div>
 
+    <div class="rounded-2xl bg-orange-50 p-6">
 
-<div class="card">
+<div class="text-sm font-semibold text-orange-600">
+Due This Month
+</div>
 
-    <div class="card-header">
+<div class="mt-2 text-4xl font-bold text-orange-700">
+{{ due_this_month }}
+</div>
 
-        Annual Stamping Records
+</div>
+<div class="rounded-2xl bg-yellow-50 p-6">
 
-    </div>
+<div class="text-sm font-semibold text-yellow-700">
+Due Next Month
+</div>
+
+<div class="mt-2 text-4xl font-bold text-yellow-700">
+{{ due_next_month }}
+</div>
+
+</div>
+
+<div class="rounded-2xl bg-green-50 p-6">
+
+<div class="text-sm font-semibold text-green-700">
+Completed
+</div>
+
+<div class="mt-2 text-4xl font-bold text-green-700">
+{{ completed }}
+</div>
+
+</div>
+
+<div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+  <div class="border-b border-slate-200 px-6 py-5">
+
+<h2 class="text-lg font-bold">
+
+Annual Stamping Records
+
+</h2>
+
+</div>
 
     <div class="table-wrap">
 
-        <table>
+        <table class="min-w-full divide-y divide-slate-200">
 
-            <thead>
+            <thead class="'bg-slate-50">
 
                 <tr>
 
-                    <th>Customer</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Customer</th>
 
-                    <th>Phone</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Phone</th>
 
-                    <th>Last Stamping</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Last Stamping</th>
 
-                    <th>Next Due</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Next Due</th>
 
-                    <th>Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Status</th>
 
-                    <th>Contact Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Contact Status</th>
 
-                    <th>Action</th>
+                    <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Action</th>
 
                 </tr>
 
@@ -143,31 +151,30 @@ Annual Stamping Dashboard
 
                 <tr>
 
-                    <td>
+                    <td class="px-6 py-4 text-sm">
 
                         {{ customer.name }}
 
                     </td>
 
-                    <td>
-
+                    <td class="px-6 py-4 text-sm" >
                         {{ customer.phone }}
 
                     </td>
 
-                    <td>
+                    <td class="px-6 py-4 text-sm">
 
                         {{ customer.last_stamp_date }}
 
                     </td>
 
-                    <td>
+                    <td class="px-6 py-4 text-sm">
 
                         {{ customer.next_due_date }}
 
                     </td>
 
-                    <td>
+                    <td class="px-6 py-4 text-sm">
 
                         {% if customer.status == "Overdue" %}
 
@@ -205,7 +212,7 @@ Annual Stamping Dashboard
 
                     </td>
 
-                    <td>
+                    <td class="px-6 py-4 text-sm">
 
                         {{ customer.contact_status }}
 

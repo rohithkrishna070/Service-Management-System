@@ -6,228 +6,158 @@ My Requests
 
 {% block content %}
 
-<div class="page-header">
-
-    <div>
-
-        <h1 class="section-title">
-            My Service Requests
-        </h1>
-
-        <p class="text-muted">
-            Track all your repair requests and download related documents.
-        </p>
-
-    </div>
-
-    <a href="{{ url_for('request_page') }}"
-       class="btn btn-primary">
-
-        <i class="fa-solid fa-plus"></i>
-
-        New Request
-
-    </a>
-
-</div>
-
-
-<div class="card">
-
-    <div class="card-header">
-
-        All Submitted Requests
-
-    </div>
-
-    <div class="table-wrap">
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>ID</th>
-                    <th>Machine</th>
-                    <th>Problem</th>
-                    <th>Preferred Date</th>
-                    <th>Status</th>
-                    <th>Payment</th>
-                    <th>My Files</th>
-                    <th>Repair Reports</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-            {% for r in requests %}
-
-                <tr>
-
-                    <td>
-
-                        #{{ "%04d"|format(r.id) }}
-
-                    </td>
-
-                    <td>
-
-                        {{ r.machine_type }}
-
-                    </td>
-
-                    <td>
-
-                        {{ r.problem[:60] }}
-
-                        {% if r.problem|length > 60 %}
-                            ...
-                        {% endif %}
-
-                    </td>
-
-                    <td>
-
-                        {{ r.preferred_date or "-" }}
-
-                    </td>
-
-                    <td>
-
-                        {% if r.status=="Pending" %}
-
-                            <span class="badge badge-pending">
-                                Pending
-                            </span>
-
-                        {% elif r.status=="Assigned" %}
-
-                            <span class="badge badge-assigned">
-                                Assigned
-                            </span>
-
-                        {% elif r.status=="In Progress" %}
-
-                            <span class="badge badge-inprogress">
-                                In Progress
-                            </span>
-
-                        {% elif r.status=="Completed" %}
-
-                            <span class="badge badge-completed">
-                                Completed
-                            </span>
-
-                        {% else %}
-
-                            {{ r.status }}
-
-                        {% endif %}
-
-                    </td>
-
-                    <td>
-
-                        {% if r.payment_status=="Paid" %}
-
-                            <span class="badge badge-success">
-
-                                Paid
-
-                            </span>
-
-                        {% elif r.payment_status=="Pending" %}
-
-                            <span class="badge badge-warning">
-
-                                Pending
-
-                            </span>
-
-                        {% else %}
-
-                            {{ r.payment_status }}
-
-                        {% endif %}
-
-                    </td>
-
-                    <td>
-
-                        <a href="{{ url_for('my_uploaded_files',
-                                            request_id=r.id) }}"
-                           class="btn btn-outline btn-sm">
-
-                            <i class="fa-solid fa-folder-open"></i>
-
-                            My Files
-
-                        </a>
-
-                    </td>
-
-                    <td>
-
-                        <a href="{{ url_for('documents',
-                                            request_id=r.id) }}"
-                           class="btn btn-outline btn-sm">
-
-                            <i class="fa-solid fa-file-lines"></i>
-
-                            Reports
-
-                        </a>
-
-                    </td>
-
-                </tr>
-
-            {% else %}
-
-                <tr>
-
-                    <td colspan="8">
-
-                        <div class="empty-state">
-
-                            <span class="icon">
-                                📋
-                            </span>
-
-                            <p>
-
-                                No requests found.
-
-                            </p>
-
-                            <a href="{{ url_for('request_page') }}"
-                               class="btn btn-primary btn-sm">
-
-                                Submit Your First Request
-
-                            </a>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            {% endfor %}
-
-            </tbody>
-
-        </table>
-
-    </div>
+<div class="bg-slate-50">
+
+    <!-- PAGE HEADER -->
+    <section class="border-b border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900">
+                    My Service Requests
+                </h1>
+                <p class="mt-2 text-slate-600">
+                    Track all your repair requests and download related documents.
+                </p>
+            </div>
+
+            <a href="{{ url_for('request_page') }}"
+               class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-green-700">
+                <i class="fa-solid fa-plus"></i>
+                New Request
+            </a>
+        </div>
+    </section>
+
+
+    <!-- TABLE -->
+    <section class="mx-auto max-w-7xl px-6 py-10">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-200 px-6 py-4">
+                <h2 class="font-bold text-slate-900">
+                    All Submitted Requests
+                </h2>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <thead class="bg-slate-50">
+                        <tr class="text-left text-slate-600">
+                            <th class="px-6 py-4 font-semibold">ID</th>
+                            <th class="px-6 py-4 font-semibold">Machine</th>
+                            <th class="px-6 py-4 font-semibold">Problem</th>
+                            <th class="px-6 py-4 font-semibold">Preferred Date</th>
+                            <th class="px-6 py-4 font-semibold">Status</th>
+                            <th class="px-6 py-4 font-semibold">Payment</th>
+                            <th class="px-6 py-4 font-semibold">My Files</th>
+                            <th class="px-6 py-4 font-semibold">Repair Reports</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                    {% for r in requests %}
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-medium text-slate-900">
+                                #{{ "%04d"|format(r.id) }}
+                            </td>
+
+                            <td class="px-6 py-4 text-slate-700">
+                                {{ r.machine_type }}
+                            </td>
+
+                            <td class="px-6 py-4 text-slate-700">
+                                {{ r.problem[:60] }}
+                                {% if r.problem|length > 60 %}
+                                    ...
+                                {% endif %}
+                            </td>
+
+                            <td class="px-6 py-4 text-slate-700">
+                                {{ r.preferred_date or "-" }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {% if r.status == "Pending" %}
+                                    <span class="inline-flex rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
+                                        Pending
+                                    </span>
+                                {% elif r.status == "Assigned" %}
+                                    <span class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+                                        Assigned
+                                    </span>
+                                {% elif r.status == "In Progress" %}
+                                    <span class="inline-flex rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
+                                        In Progress
+                                    </span>
+                                {% elif r.status == "Completed" %}
+                                    <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                        Completed
+                                    </span>
+                                {% else %}
+                                    <span class="text-slate-600">{{ r.status }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                {% if r.payment_status == "Paid" %}
+                                    <span class="inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                        Paid
+                                    </span>
+                                {% elif r.payment_status == "Pending" %}
+                                    <span class="inline-flex rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700">
+                                        Pending
+                                    </span>
+                                {% else %}
+                                    <span class="text-slate-600">{{ r.payment_status }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <a href="{{ url_for('my_uploaded_files', request_id=r.id) }}"
+                                   class="inline-flex items-center gap-2 rounded-lg border border-green-200 px-4 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-50">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                    My Files
+                                </a>
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <a href="{{ url_for('documents', request_id=r.id) }}"
+                                   class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                    Reports
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="px-6 py-14">
+                                <div class="flex flex-col items-center justify-center text-center">
+                                    <div class="flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-3xl">
+                                        📋
+                                    </div>
+                                    <p class="mt-4 text-lg font-semibold text-slate-900">
+                                        No requests found.
+                                    </p>
+                                    <p class="mt-2 text-sm text-slate-600">
+                                        Submit your first service request to get started.
+                                    </p>
+                                    <a href="{{ url_for('request_page') }}"
+                                       class="mt-6 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-green-700">
+                                        Submit Your First Request
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 
 </div>
 
 {% endblock %}
+
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/customer.js') }}"></script>
-
 {% endblock %}

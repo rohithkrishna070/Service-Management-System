@@ -8,153 +8,218 @@ Assign Worker
 Assign Worker
 {% endblock %}
 
+{% block page_subtitle %}
+Assign a technician to this repair request
+{% endblock %}
+
 {% block content %}
 
-<div class="card">
+<div class="grid gap-6 lg:grid-cols-2">
 
-    <div class="card-header">
-        Assign Worker to Repair Request
-    </div>
+    <!-- ================= REQUEST DETAILS ================= -->
 
-    <div class="card-body">
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
 
-        <div class="grid grid-2">
+        <div class="border-b border-slate-200 px-6 py-5">
 
-            <!-- Request Information -->
+            <h2 class="text-xl font-bold text-slate-900">
+                Repair Request
+            </h2>
 
-            <div>
+            <p class="mt-1 text-sm text-slate-500">
+                Review the customer request before assigning a technician.
+            </p>
 
-                <h3>Request Details</h3>
+        </div>
 
-                <table class="table">
+        <div class="divide-y divide-slate-200">
 
-                    <tr>
-                        <th>Customer</th>
-                        <td>{{ request.customer_name }}</td>
-                    </tr>
+            <div class="flex justify-between px-6 py-4">
+                <span class="font-medium text-slate-500">Customer</span>
+                <span class="font-semibold text-slate-900">{{ request.customer_name }}</span>
+            </div>
 
-                    <tr>
-                        <th>Machine</th>
-                        <td>{{ request.machine_type }}</td>
-                    </tr>
+            <div class="flex justify-between px-6 py-4">
+                <span class="font-medium text-slate-500">Machine</span>
+                <span class="text-slate-800">{{ request.machine_type }}</span>
+            </div>
 
-                    <tr>
-                        <th>Problem</th>
-                        <td>{{ request.problem }}</td>
-                    </tr>
+            <div class="flex justify-between px-6 py-4">
+                <span class="font-medium text-slate-500">Preferred Date</span>
+                <span>{{ request.preferred_date }}</span>
+            </div>
 
-                    <tr>
-                        <th>Preferred Date</th>
-                        <td>{{ request.preferred_date }}</td>
-                    </tr>
+            <div class="px-6 py-4">
 
-                    <tr>
-                        <th>Status</th>
-                        <td>
-                            <span class="badge badge-warning">
-                                {{ request.status }}
-                            </span>
-                        </td>
-                    </tr>
+                <p class="mb-2 font-medium text-slate-500">
+                    Problem Description
+                </p>
 
-                </table>
+                <div class="rounded-lg bg-slate-50 p-4 text-slate-700">
+
+                    {{ request.problem }}
+
+                </div>
 
             </div>
 
-            <!-- Assignment Form -->
+            <div class="flex justify-between px-6 py-4">
 
-            <div>
+                <span class="font-medium text-slate-500">
+                    Status
+                </span>
 
-                <form method="POST">
+                <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
 
-                    <div class="form-group">
+                    {{ request.status }}
 
-                        <label>Select Worker</label>
-
-                        <select
-                            name="worker_id"
-                            class="form-control"
-                            required
-                        >
-
-                            <option value="">
-                                Choose Worker
-                            </option>
-
-                            {% for worker in workers %}
-
-                            <option value="{{ worker.id }}">
-
-                                {{ worker.name }}
-
-                                {% if worker.phone %}
-                                    ({{ worker.phone }})
-                                {% endif %}
-
-                            </option>
-
-                            {% endfor %}
-
-                        </select>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label>Assign Date</label>
-
-                        <input
-                            type="date"
-                            name="assigned_date"
-                            class="form-control"
-                            value="{{ today }}"
-                            required
-                        >
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label>Remarks</label>
-
-                        <textarea
-                            name="remarks"
-                            class="form-control"
-                            rows="4"
-                            placeholder="Optional remarks..."
-                        ></textarea>
-
-                    </div>
-
-                    <div class="btn-group">
-
-                        <button
-                            type="submit"
-                            class="btn btn-primary"
-                        >
-
-                            <i class="fa-solid fa-user-check"></i>
-
-                            Assign Worker
-
-                        </button>
-
-                        <a
-                            href="{{ url_for('admin_requests') }}"
-                            class="btn btn-outline"
-                        >
-
-                            Cancel
-
-                        </a>
-
-                    </div>
-
-                </form>
+                </span>
 
             </div>
 
         </div>
+
+    </div>
+
+    <!-- ================= ASSIGN FORM ================= -->
+
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        <div class="border-b border-slate-200 px-6 py-5">
+
+            <h2 class="text-xl font-bold text-slate-900">
+
+                Assign Technician
+
+            </h2>
+
+            <p class="mt-1 text-sm text-slate-500">
+
+                Select a worker and assign the service request.
+
+            </p>
+
+        </div>
+
+        <form method="POST" class="space-y-6 p-6">
+
+            <!-- Worker -->
+
+            <div>
+
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
+
+                    Select Worker
+
+                </label>
+
+                <select
+
+                    name="worker_id"
+
+                    required
+
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-200">
+
+                    <option value="">
+
+                        Choose Worker
+
+                    </option>
+
+                    {% for worker in workers %}
+
+                    <option value="{{ worker.id }}">
+
+                        {{ worker.name }}
+
+                        {% if worker.phone %}
+                        ({{ worker.phone }})
+                        {% endif %}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Date -->
+
+            <div>
+
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
+
+                    Assign Date
+
+                </label>
+
+                <input
+
+                    type="date"
+
+                    name="assigned_date"
+
+                    value="{{ today }}"
+
+                    required
+
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-200">
+
+            </div>
+
+            <!-- Remarks -->
+
+            <div>
+
+                <label class="mb-2 block text-sm font-semibold text-slate-700">
+
+                    Remarks
+
+                </label>
+
+                <textarea
+
+                    name="remarks"
+
+                    rows="5"
+
+                    placeholder="Optional remarks..."
+
+                    class="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-200"></textarea>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="flex gap-4">
+
+                <button
+
+                    type="submit"
+
+                    class="rounded-xl bg-green-600 px-6 py-3 font-semibold text-white transition hover:bg-green-700">
+
+                    <i class="fa-solid fa-user-check mr-2"></i>
+
+                    Assign Worker
+
+                </button>
+
+                <a
+
+                    href="{{ url_for('admin_requests') }}"
+
+                    class="rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-100">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
 
     </div>
 
