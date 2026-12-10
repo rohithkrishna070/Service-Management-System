@@ -195,4 +195,14 @@ Manage your service technicians
 
 </div>
 
+<div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h3 class="text-lg font-bold text-slate-900">Shared Worker Portal Login</h3>
+    <p class="mt-1 text-sm text-slate-500">Create or update the common username & password for technicians at <code>/worker/login</code>.</p>
+    <form method="POST" action="{{ url_for('set_worker_login') }}" class="mt-4 grid gap-4 sm:grid-cols-3">
+        <input type="text" name="username" placeholder="Shared Worker Username" required class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm">
+        <input type="password" name="password" placeholder="New Password" required class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm">
+        <button type="submit" class="rounded-lg bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700">Save Worker Login</button>
+    </form>
+</div>
+
 {% endblock %}

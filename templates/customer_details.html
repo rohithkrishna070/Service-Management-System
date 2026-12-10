@@ -21,6 +21,14 @@ Customer Details
 
     <div>
 
+        <a href="{{ url_for('admin_customer_machines', customer_id=customer.id) }}"
+           class="btn btn-primary">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+            Machines
+
+        </a>
+
         <a href="{{ url_for('edit_customer', customer_id=customer.id) }}"
            class="btn btn-primary">
 

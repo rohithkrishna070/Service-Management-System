@@ -1,0 +1,75 @@
+{% extends "customer_base.html" %}
+{% block title %}My Machines{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">My Weighing Machines</h1>
+        <p class="text-sm text-slate-500">Showing {{ total }} registered machine(s)</p>
+    </div>
+    <form method="GET" class="flex flex-wrap items-center gap-2">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search machine or serial..." class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+        <select name="status" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+            {% for st in ['All', 'Overdue', 'Due This Month', 'Due Next Month', 'Upcoming', 'Completed'] %}
+                <option value="{{ st }}" {% if status_filter == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Filter</button>
+    </form>
+</div>
+
+<div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                <tr>
+                    <th class="px-4 py-3 text-left">Machine</th>
+                    <th class="px-4 py-3 text-left">Model / Serial</th>
+                    <th class="px-4 py-3 text-left">Capacity</th>
+                    <th class="px-4 py-3 text-left">Last Stamping</th>
+                    <th class="px-4 py-3 text-left">Next Due</th>
+                    <th class="px-4 py-3 text-left">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for m in machines %}
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-semibold text-slate-900">{{ m.machine_name }}</td>
+                    <td class="px-4 py-3 text-slate-600">{{ m.model or '-' }} / {{ m.serial_number or '-' }}</td>
+                    <td class="px-4 py-3 text-slate-600">{{ m.capacity or '-' }}</td>
+                    <td class="px-4 py-3 text-slate-600">{{ m.last_stamping_date or '-' }}</td>
+                    <td class="px-4 py-3 text-slate-600">{{ m.next_stamping_due or '-' }}</td>
+                    <td class="px-4 py-3">
+                        <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold
+                            {% if m.status == 'Overdue' %}bg-red-100 text-red-700
+                            {% elif m.status == 'Due This Month' %}bg-orange-100 text-orange-700
+                            {% elif m.status == 'Due Next Month' %}bg-amber-100 text-amber-700
+                            {% else %}bg-green-100 text-green-700{% endif %}">
+                            {{ m.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="px-4 py-8 text-center text-slate-500">No machines registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if total_pages > 1 %}
+    <div class="flex items-center justify-between border-t border-slate-200 px-6 py-4 text-sm">
+        <span class="text-slate-500">Page {{ page }} of {{ total_pages }}</span>
+        <div class="flex gap-2">
+            {% if page > 1 %}
+                <a href="{{ url_for('my_machines', search=search, status=status_filter, page=page-1) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50">← Prev</a>
+            {% endif %}
+            {% if page < total_pages %}
+                <a href="{{ url_for('my_machines', search=search, status=status_filter, page=page+1) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50">Next →</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

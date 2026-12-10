@@ -12,11 +12,13 @@ kiwisolver==1.5.0
 MarkupSafe==3.0.3
 matplotlib==3.10.9
 mysql-connector-python==9.7.0
+openpyxl==3.1.5
 packaging==26.2
 pillow==12.2.0
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
 python-dotenv==1.2.2
+reportlab
 six==1.17.0
 sqlparse==0.5.5
 threadpoolctl==3.6.0

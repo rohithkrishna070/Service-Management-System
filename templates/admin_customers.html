@@ -14,14 +14,19 @@ Manage all registered customers
 
 {% block topbar_actions %}
 
-<a href="{{ url_for('add_customer') }}"
-class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700">
-
-    <i class="fa-solid fa-user-plus"></i>
-
-    Add Customer
-
-</a>
+<div class="flex flex-wrap items-center gap-2">
+    <a href="{{ url_for('export_customers', format='xlsx') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-file-excel text-green-600"></i>Excel
+    </a>
+    <a href="{{ url_for('export_customers', format='csv') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-file-csv text-slate-600"></i>CSV
+    </a>
+    <a href="{{ url_for('add_customer') }}"
+    class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700">
+        <i class="fa-solid fa-user-plus"></i>
+        Add Customer
+    </a>
+</div>
 
 {% endblock %}
 
@@ -46,6 +51,46 @@ class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm 
         </div>
 
     </div>
+
+    <div class="card mb-4">
+    <div class="card-body">
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm mb-6">
+
+<form method="GET" class="flex flex-col gap-4 md:flex-row">
+
+<input
+type="text"
+name="search"
+value="{{ search }}"
+placeholder="Search customer..."
+class="flex-1 rounded-lg border border-slate-300 px-4 py-3 focus:border-green-500 focus:outline-none">
+
+<button
+type="submit"
+class="rounded-lg bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700">
+
+<i class="fa-solid fa-search mr-2"></i>
+
+Search
+
+</button>
+
+{% if search %}
+
+<a href="{{ url_for('admin_customers') }}"
+class="rounded-lg border border-slate-300 px-5 py-3 hover:bg-slate-100">
+
+Clear
+
+</a>
+
+{% endif %}
+
+</form>
+
+</div>
+</div>
 
     <!-- Table -->
 

@@ -29,6 +29,13 @@ Manage and assign all service requests
         Search
     </button>
 
+    <a href="{{ url_for('export_requests', format='xlsx') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-file-excel text-green-600"></i>Excel
+    </a>
+    <a href="{{ url_for('export_requests', format='csv') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <i class="fa-solid fa-file-csv text-slate-600"></i>CSV
+    </a>
+
     {% if search %}
     <a href="/admin/requests"
        class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
@@ -213,6 +220,17 @@ Manage and assign all service requests
                                     Mark Pending
                                 </a>
                                 {% endif %}
+
+                                <form method="POST" action="{{ url_for('update_service_amount', id=r.id) }}" class="inline-flex items-center gap-1">
+                                    <input type="number" step="0.01" min="0" name="service_amount" value="{{ r.service_amount or 0 }}" class="w-24 rounded-lg border border-slate-300 px-2 py-1.5 text-xs">
+                                    <button type="submit" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Save ₹</button>
+                                </form>
+
+                                <a href="{{ url_for('download_invoice_pdf', request_id=r.id) }}"
+                                   class="inline-flex items-center gap-1 rounded-lg border border-green-300 bg-green-50 px-3 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-100">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    Invoice
+                                </a>
 
                             </div>
                         </td>
