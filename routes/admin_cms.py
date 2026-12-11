@@ -3,7 +3,9 @@ from flask import current_app, flash, redirect, render_template, request, url_fo
 from werkzeug.utils import secure_filename
 from db import get_db
 from utils import admin_required, allowed_file
-
+from services.cache import invalidate_cache
+# inside POST after db.commit():
+invalidate_cache('website_settings')
 
 def register_routes(app):
     @app.route('/admin/website-settings', methods=['GET', 'POST'])

@@ -4,7 +4,7 @@ from flask import Flask, redirect, render_template, request, session
 
 from db import close_db, get_db
 from routes import register_all_routes
-
+from services.cache import get_cached
 load_dotenv()
 
 app = Flask(__name__)
@@ -39,14 +39,16 @@ def protect_admin_paths():
     if request.path.startswith('/admin') and session.get('role') != 'admin':
         return redirect('/weighcare-admin')
 
-
 @app.after_request
 def add_no_cache_headers(response):
+    if request.path.startswith('/static/'):
+        response.headers["Cache-Control"] = "public, max-age=86400"  # 1 day
+        return response
+
     response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
     return response
-
 
 @app.context_processor
 def notification_count():
@@ -75,17 +77,22 @@ def notification_count():
 
 @app.context_processor
 def inject_website_settings():
-    db = get_db()
-    cursor = db.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM website_settings WHERE id = 1")
-    settings = cursor.fetchone()
-    cursor.close()
+    def load_settings():
+        db = get_db()
+        cursor = db.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM website_settings WHERE id = 1")
+        row = cursor.fetchone()
+        cursor.close()
+        return row
 
-    return {'settings': settings}
-
+    return {'settings': get_cached('website_settings', 60, load_settings)}
 
 register_all_routes(app)
 
+from services.scheduler import start_scheduler
+# Avoid starting twice when Flask debug reloader is active:
+if os.getenv("WERKZEUG_RUN_MAIN") == "true" or os.getenv("FLASK_DEBUG", "false").lower() != "true":
+    start_scheduler(app)
 
 @app.errorhandler(404)
 def page_not_found(e):
